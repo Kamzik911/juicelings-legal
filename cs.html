@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juicelings: Jelly Battles — Zásady ochrany osobních údajů</title>
+<style>
+  body { font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+         max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; color: #1a1a2e; line-height: 1.6; }
+  h1 { font-size: 1.8rem; }
+  h2 { font-size: 1.2rem; margin-top: 2rem; }
+  code { background: #f0f0f5; padding: 1px 5px; border-radius: 4px; }
+  a { color: #2b6fdb; }
+  .muted { color: #666; font-size: 0.9rem; }
+  ul { padding-left: 1.3rem; }
+</style>
+</head>
+<body>
+<p class="muted"><a href="index.html">English</a> · Česky</p>
+<h1>Zásady ochrany osobních údajů — Juicelings: Jelly Battles</h1>
+<p class="muted">Účinné od: 1. prosince 2026</p>
+
+<p>Tyto zásady vysvětlují, jak se s informacemi zachází v androidové hře <strong>Juicelings: Jelly Battles</strong> (balíček
+<code>com.juicelings.game</code>; dále „hra“, „my“), jejímž vydavatelem je <strong>Jan Křížek</strong>.</p>
+
+<h2>1. Ve zkratce</h2>
+<ul>
+  <li>Hra nemá <strong>vlastní účet</strong> ani náš server. Váš postup a nastavení k nám nechodí.</li>
+  <li>Hra nezobrazuje <strong>žádné reklamy</strong> a nepoužívá <strong>reklamní ID</strong>. V herním obchodě nabízí <strong>nákupy v aplikaci</strong> přes Google Play Billing. Nepoužíváme hlášení pádů.</li>
+  <li><strong>Statistiky hry</strong> (Firebase / Google Analytics, poskytuje Google) se sbírají <strong>jen s vaším souhlasem</strong>. Jsou <strong>ve výchozím stavu vypnuté</strong>; hra se zeptá jednou při prvním spuštění a volbu můžete kdykoli změnit v Nastavení (oddíl 6a).</li>
+  <li>Váš postup je uložen v telefonu. Když se přihlásíte do Google Play Games, uloží se kopie také jako uložená hra Google Play Games, kterou drží Google.</li>
+  <li>Pokud se rozhodnete počítat kroky, hra čte z telefonu počet kroků (nic jiného), aby zalévala semínka a dávala léčivé lahvičky.</li>
+</ul>
+
+<h2>2. Jaké údaje hra zpracovává</h2>
+<ul>
+  <li><strong>Postup ve hře v zařízení.</strong> Uložená hra (vaše jelly, úrovně, předměty, zahrádka a postup) je soubor
+      v telefonu (<code>chapter.json</code> se záložní kopií) a nastavení (zvuk, hudba, vibrace, jazyk a podobné volby) jsou
+      v androidovém <code>PlayerPrefs</code>. Tyto údaje zůstávají v zařízení a nejsou posílány nám. Neobsahují jméno, e-mail ani kontakt.</li>
+  <li><strong>Počet kroků</strong> (jen pokud to zapnete). Viz oddíl 3.</li>
+  <li><strong>Cloudová záloha</strong> (jen pokud se přihlásíte do Google Play Games). Viz oddíl 4.</li>
+  <li><strong>Statistiky hry</strong> (jen pokud souhlasíte). Viz oddíl 6a. Vaše odpověď (ano, ne), její datum a několik počítadel pro tyto statistiky (například počet herních seancí a dny hraní za posledních 30 dní, bez denní doby) jsou uložené v telefonu v <code>PlayerPrefs</code>, ne v uložené hře.</li>
+  <li><strong>Soubor s časy soubojů.</strong> Po každém souboji hra připíše do souboru v telefonu (<code>fight_timings.csv</code>) jeden řádek:
+      datum, druh souboje, výsledek, počet kol a kolik sekund trval souboj a jednotlivá kola. Neobsahuje osobní údaje,
+      zůstává v zařízení a hra jej nikam neposílá.</li>
+  <li><strong>Mezipaměť výpočtů.</strong> Malý soubor v telefonu (<code>reach-cache.txt</code>) uchovává výsledky herních výpočtů. Neobsahuje osobní údaje a nikam se neposílá.</li>
+  <li><strong>Kontrola času ze sítě.</strong> Aby denní časovače ve hře byly férové, hra pošle dotaz jen na hlavičku (HTTP HEAD) na
+      <code>www.google.com</code> (a když selže, na <code>www.cloudflare.com</code>) a přečte datum v odpovědi. Hra do dotazu nedává žádná herní data ani identifikátory,
+      ale jako každý internetový dotaz prozradí vaši IP adresu kontaktovanému serveru. Opakuje se zhruba každých 30 minut, dokud je hra otevřená.</li>
+</ul>
+
+<h2>3. Počítání kroků (oprávnění Fyzická aktivita)</h2>
+<p><strong>Co se čte:</strong> pouze počet kroků, které telefon sám napočítal, přes Google <em>Recording API on mobile</em>
+(Služby Google Play). Hra nečte polohu, trasu, tep, spánek, kalorie, fotografie ani seznam aplikací v telefonu a nepoužívá Health Connect.</p>
+<p><strong>Proč:</strong> kroky slouží jen jako herní mechanika. Zalévají semínka zasazená v zahrádce ve hře a započítávají se
+k léčivým lahvičkám, které si ve hře můžete vyzvednout. Nic jiného se z nich nepočítá. Hra není zdravotnická ani fitness aplikace a netvrdí nic o zdraví.</p>
+<p><strong>Kdy:</strong> teprve poté, co v zahrádce ťuknete na COUNT MY STEPS a potvrdíte v okně s vysvětlením. Teprve pak hra
+vyžádá systémové oprávnění <em>Fyzická aktivita</em> (<code>ACTIVITY_RECOGNITION</code>). Když oprávnění nedáte, hra kroky nečte a vše ostatní funguje stejně.</p>
+<p><strong>Kde jsou data:</strong> kroky počítá a uchovává váš telefon (Služby Google Play). Hra si do uložené hry zapíše jen údaje
+potřebné pro mechaniku: kroky započítané dnes, kroky nasbírané k další lahvičce, počet dnes vyzvednutých lahviček a čas posledního načtení.
+Jsou součástí uložené hry (viz oddíl 4 o cloudové kopii). Hra kroky neposílá nám ani třetím stranám.</p>
+<p><strong>Jak to vypnout:</strong> tlačítkem STOP COUNTING v zahrádce, nebo v Androidu Nastavení → Aplikace → Juicelings →
+Oprávnění → Fyzická aktivita → Zakázat. Odinstalováním hry se uložené údaje v telefonu smažou.</p>
+
+<h2>4. Cloudová záloha — Google Play Games</h2>
+<p>Hra vás může přihlásit do <strong>Google Play Games Services</strong> (poskytuje Google) a uchovávat jednu uloženou hru
+s názvem <code>juicelings_progress</code>. Obsahuje totéž co soubor s uloženou hrou v telefonu (oddíl 2, včetně výše uvedených údajů o krocích), navíc krátký
+popis (počet jelly a vaše úroveň) a dobu hraní. Hra ji nahrává po postupu a při odchodu do pozadí a stahuje ji,
+aby obnovila postup na novém telefonu nebo po přeinstalaci. Hra se při startu zkusí přihlásit tiše; můžete se také připojit v Nastavení.
+Uloženou hru ukládá a zpracovává Google podle svých zásad ochrany soukromí; k nám nechodí a nemáme k ní přístup.
+Který účet Google se použije, určuje Google Play Games.</p>
+<p><strong>Odhlášení:</strong> v Nastavení je tlačítko pro odhlášení. Hra pak přestane synchronizovat a přestane se při startu přihlašovat.
+Odhlášení <strong>nesmaže</strong> kopii, kterou už Google drží (viz oddíl 8), ani vaši uloženou hru v telefonu.</p>
+
+<h2>4a. Nákupy a žádné reklamy</h2>
+<p>Hra nezobrazuje <strong>žádné reklamy</strong> a nepoužívá reklamní ID Androidu, takže žádný reklamní partner z hry nezískává žádné informace.</p>
+<p>Nákupy v aplikaci v herním obchodě zpracovává <strong>Google Play Billing</strong>. Platbu vyřizuje Google; my dostáváme jen potvrzení o nákupu a nikdy ne vaše platební údaje. Zakoupené položky jsou uloženy ve vaší uložené hře.</p>
+
+<h2>5. Aktualizace hry</h2>
+<p>Pokud byla hra nainstalována z Google Play, zeptá se Google Play, zda existuje novější verze (Play In-App Update, flexibilní aktualizace),
+a může nabídnout její stažení. Tato komunikace probíhá mezi hrou a Google Play; hra nám nic neposílá.</p>
+
+<h2>6. Zálohování Androidu</h2>
+<p>Hra povoluje, aby automatické zálohování Androidu (záloha na Disk Google a přenos mezi zařízeními, pokud je zapnuté v nastavení telefonu) zahrnulo soubor s uloženou hrou a nastavení,
+aby postup přežil přechod na nový telefon. To řídí nastavení vašeho zařízení a účtu Google.</p>
+
+<h2>6a. Statistiky hry — Firebase / Google Analytics</h2>
+<p><strong>Kdo a proč.</strong> Pokud souhlasíte, hra používá <strong>Firebase / Google Analytics</strong>, který poskytuje <strong>Google LLC</strong>. Google je naším zpracovatelem; účel určujeme my: vidět, jak daleko hráči dojdou, kde prohrávají, jak často a jak dlouho hru hrají a co získají a použijí, abychom hru mohli zlepšovat a vyvažovat. Údaje se nepoužívají k reklamě.</p>
+<p><strong>Právní základ: váš souhlas</strong> (čl. 6 odst. 1 písm. a) GDPR a pravidla pro ukládání a čtení informací v zařízení). Statistiky jsou <strong>ve výchozím stavu vypnuté</strong>: dokud neodpovíte, hra nic nesbírá a nic do Google Analytics neposílá. Při prvním spuštění hra ukáže okno se dvěma stejnými tlačítky, „Souhlasím“ a „Ne, děkuji“; zavření okna bez volby se počítá jako Ne. Hra funguje stejně s oběma odpověďmi.</p>
+<p><strong>Odvolání souhlasu.</strong> Statistiky můžete kdykoli vypnout nebo zapnout v Nastavení hry (<em>Statistiky hry</em>). Vypnutí zastaví sběr a vynuluje analytická data uložená v telefonu, takže další souhlas začne s novým identifikátorem. Údaje odeslané před odvoláním zůstávají u Googlu, dokud nevyprší (viz „Uchovávání“ níže); odvolání nemá vliv na zákonnost dřívějšího zpracování. Pokud změníme účel nebo znění okna se souhlasem, hra se zeptá znovu. Vývojářské a testovací verze hry statistiky nikdy nesbírají.</p>
+<p><strong>Co se sbírá</strong> (jen po souhlasu):</p>
+<ul>
+  <li><strong>Technické údaje ze Firebase SDK:</strong> instanční ID aplikace (náhodný identifikátor této instalace hry v telefonu; není to jméno ani reklamní ID), automatické události <code>first_open</code>, <code>session_start</code> a <code>user_engagement</code>, verze hry, model zařízení, verze Androidu a přibližná země a jazyk. Hra nenastavuje žádné ID uživatele, jméno ani e-mail.</li>
+  <li><strong>Herní události:</strong> kroky tutoriálu; herní seance (jak dlouho, kolik jich je, dny od předchozí, kolik soubojů, poslední obrazovka); souboje (mód, úroveň, výsledek, kola, délka, velikost a úroveň týmu, ztracené jelly); změny ve stáji (jelly získaná, přeskočená nebo propuštěná, s druhem, hvězdičkami, informací o vzácné barvě a velikostí stáje) a zvýšení úrovně; získané a utracené lahvičky a džus (zdroj nebo použití, množství, velikost, zásoba po změně a při použití na jelly její druh a hrubé pásmo zdraví); akce v zahrádce; vyzvednuté odměny z úkolů a Jellearch; otevření obchodu; a souhrn každého uzavřeného měsíce Jellearch.</li>
+  <li><strong>Vlastnosti vaší hry (uživatelské vlastnosti):</strong> úroveň hráče, velikost stáje, nejlepší úroveň žebříčku, zda je tutoriál hotový, dny od první statistické seance, aktivní dny hraní za posledních 7 a 30 dní, seance za posledních 7 dní, dny od předchozí seance, zásoby lahviček a džusu, dosažené karty Jellearch a číslo buildu hry.</li>
+</ul>
+<p><strong>Co se neposílá:</strong> jméno, e-mail, uložená hra, poloha, kontakty ani fotografie, reklamní ID a váš <strong>počet kroků</strong> (hra hlásí jen to, kolik lahviček pochází z jakého zdroje, například „steps“, nikdy samotné kroky). Hra nepoužívá Google signals, nesdílí tato data s Googlem pro jeho další produkty a služby a nepoužívá je k personalizaci reklam. Oprávnění k reklamnímu ID Androidu (<code>AD_ID</code>) je ze hry odstraněno.</p>
+<p><strong>Uchovávání.</strong> Údaje o událostech a uživatelská data se v Google Analytics uchovávají <strong>2 měsíce</strong> a poté se mažou. Souhrnné přehledy, které nelze spojit se zařízením, mohou zůstat déle.</p>
+<p><strong>Předání mimo EU.</strong> Google může údaje zpracovávat ve Spojených státech a dalších zemích mimo Evropský hospodářský prostor. Google se opírá o záruky vyžadované právem na ochranu osobních údajů, například standardní smluvní doložky EU a případně rámec EU–USA pro ochranu osobních údajů (EU–U.S. Data Privacy Framework). Viz informace Googlu o soukromí v seznamu níže.</p>
+
+<h2>7. Co hra neobsahuje</h2>
+<p>Hra nepoužívá službu pro hlášení pádů ani reklamu a neposílá nám uloženou hru ani nastavení. Jedinou analytikou jsou volitelné statistiky z oddílu 6a. Pokud se to změní, tyto zásady nejdříve aktualizujeme.</p>
+
+<h2>8. Uchování a smazání údajů</h2>
+<ul>
+  <li><strong>V telefonu:</strong> uložená hra a nastavení zůstávají, dokud je nesmažete. Smazat je můžete v Androidu v Nastavení → Aplikace → Juicelings → Úložiště → Vymazat data, nebo odinstalací.
+      Tlačítko Restart progress v Nastavení hry založí novou hru a nahradí uloženou hru. Záloha Androidu (oddíl 6) může kopii ponechat ve vašem účtu Google, dokud ji tam neodstraníte.</li>
+  <li><strong>Cloudová záloha:</strong> žádnou nedržíme a nemůžeme ji za vás smazat. Smazat ji můžete vlastními nástroji Googlu pro Google Play Games (v nastavení Google Play Games lze smazat data Play Games pro tuto hru nebo váš profil Play Games; názvy nabídek určuje Google a mohou se měnit).
+      Odhlášení ve hře ji nesmaže.</li>
+  <li><strong>Data o krocích:</strong> uchovávají Služby Google Play ve vašem telefonu; záznam zastavíte tlačítkem STOP COUNTING nebo odebráním oprávnění podle oddílu 3.</li>
+  <li><strong>Statistiky hry:</strong> uchovává Google Analytics 2 měsíce (oddíl 6a). Odvoláním souhlasu v Nastavení zastavíte sběr a vynulujete analytický identifikátor v telefonu. Odpověď se souhlasem a počítadla zůstávají v telefonu, dokud nesmažete data aplikace nebo ji neodinstalujete.</li>
+  <li><strong>Protokoly:</strong> verze nainstalovaná z Google Play nezapisuje soubor s herním ani výkonovým protokolem. Jako každá androidová aplikace může vypsat stručná varování do systémového protokolu telefonu (například neúspěšné přihlášení), který zůstává v zařízení. Vývojářské sestavení zapisuje diagnostické protokoly jen v zařízení; hra protokoly nikam neposílá.</li>
+</ul>
+
+<h2>9. Děti</h2>
+<p>Hra je určena široké veřejnosti a <strong>není zaměřena na děti do 13 let</strong>. Vědomě neshromažďujeme osobní údaje dětí.
+Pokud se domníváte, že nám dítě údaje poskytlo, kontaktujte nás a věc vyřešíme.</p>
+
+<h2>10. Vaše práva</h2>
+<p>V závislosti na místě pobytu (např. podle GDPR) můžete mít právo na přístup, opravu, výmaz nebo omezení zpracování svých osobních údajů
+a na odvolání souhlasu. Hra k nám neposílá uloženou hru ani nastavení. Statistiky z oddílu 6a zpracovává Google jako náš zpracovatel pod náhodným identifikátorem, takže je obvykle nedokážeme spojit s vámi.
+Ohledně kopií držených Googlem použijte nástroje Googlu (oddíl 8). Souhlas se statistikami můžete kdykoli odvolat v Nastavení a můžete nás také kontaktovat.</p>
+
+<h2>11. Změny těchto zásad</h2>
+<p>Zásady můžeme aktualizovat; změny poznáte podle data účinnosti výše. Pokud hra později přidá jiné shromažďování údajů nebo změní, co sbírají statistiky z oddílu 6a, zásady aktualizujeme předem.</p>
+
+<h2>12. Kontakt</h2>
+<p>Dotazy k těmto zásadám: <a href="mailto:jan.krizek@kupiqa.cz">jan.krizek@kupiqa.cz</a></p>
+
+<h2>Zásady třetích stran</h2>
+<ul>
+  <li>Google Play Billing — <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></li>
+  <li>Firebase / Google Analytics — <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">firebase.google.com/support/privacy</a></li>
+  <li>Google (Play Games Services, Služby Google Play, Google Play) — <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></li>
+</ul>
+</body>
+</html>

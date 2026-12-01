@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juicelings: Jelly Battles — Privacy Policy</title>
+<style>
+  body { font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+         max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; color: #1a1a2e; line-height: 1.6; }
+  h1 { font-size: 1.8rem; }
+  h2 { font-size: 1.2rem; margin-top: 2rem; }
+  code { background: #f0f0f5; padding: 1px 5px; border-radius: 4px; }
+  a { color: #2b6fdb; }
+  .muted { color: #666; font-size: 0.9rem; }
+  ul { padding-left: 1.3rem; }
+</style>
+</head>
+<body>
+<p class="muted">English · <a href="cs.html">Česky</a></p>
+<h1>Privacy Policy — Juicelings: Jelly Battles</h1>
+<p class="muted">Effective date: 1 December 2026</p>
+
+<p>This Privacy Policy explains how the Android game <strong>Juicelings: Jelly Battles</strong> (package
+<code>com.juicelings.game</code>; "the Game", "we", "us"), published by <strong>Jan Křížek</strong>, handles
+information when you play.</p>
+
+<h2>1. In short</h2>
+<ul>
+  <li>The Game has <strong>no account</strong> of its own and no server of ours. Your progress and settings are not sent to us.</li>
+  <li>The Game shows <strong>no ads</strong> and uses <strong>no advertising ID</strong>. It offers <strong>in-app purchases</strong> in the in-game shop through Google Play Billing. We use no crash-reporting software.</li>
+  <li><strong>Game statistics</strong> (Firebase / Google Analytics, provided by Google) are collected <strong>only if you agree</strong>. They are <strong>off by default</strong>; the Game asks you once at the first start, and you can change your choice at any time in Settings (section 6a).</li>
+  <li>Your progress is stored on your phone. If you sign in to Google Play Games, a copy is also stored as a Google Play Games saved game, which is held by Google.</li>
+  <li>If you choose to count steps, the Game reads your phone's step count (only that) to water seeds and earn healing potions.</li>
+</ul>
+
+<h2>2. Information the Game handles</h2>
+<ul>
+  <li><strong>Game progress on your device.</strong> Your save (your jellies, levels, items, garden and progress) is a file
+      on your phone (<code>chapter.json</code>, with a backup copy), and your settings (sound, music, vibration,
+      language and similar choices) are kept in Android <code>PlayerPrefs</code>. This data stays on your device
+      and is not sent to us. It contains no name, email or contact details.</li>
+  <li><strong>Step count</strong> (only if you turn it on). See section 3.</li>
+  <li><strong>Cloud save</strong> (only if you sign in to Google Play Games). See section 4.</li>
+  <li><strong>Game statistics</strong> (only if you agree). See section 6a. Your answer (yes or no), its date and a few counters used for these statistics (such as the number of play sessions and the play days of the last 30 days, without times of day) are kept on your phone in <code>PlayerPrefs</code>, not in the save.</li>
+  <li><strong>Battle timing file.</strong> After each fight the Game appends one line to a file on your phone
+      (<code>fight_timings.csv</code>): date, kind of fight, outcome, number of rounds and how many seconds the
+      fight and each round took. It contains no personal data, stays on your device and is never sent anywhere by the Game.</li>
+  <li><strong>Calculation cache.</strong> A small file on your phone (<code>reach-cache.txt</code>) stores results of game calculations. It contains no personal data and is not sent anywhere.</li>
+  <li><strong>Network time check.</strong> To keep the game's daily timers fair, the Game sends a header-only
+      request (HTTP HEAD) to <code>www.google.com</code> (and, if that fails, to <code>www.cloudflare.com</code>) and reads the
+      date in the answer. The Game puts no game data or identifiers in this request, but, like any internet request,
+      it reveals your IP address to the server contacted. It is repeated about every 30 minutes while the Game is open.</li>
+</ul>
+
+<h2>3. Step counting (physical activity permission)</h2>
+<p><strong>What is read:</strong> only the number of steps your phone itself has counted, using Google's
+<em>Recording API on mobile</em> (Google Play services). The Game does not read your location, routes, heart rate,
+sleep, calories, photos or the list of apps on your phone, and does not use Health Connect.</p>
+<p><strong>Why:</strong> steps are used only as a game mechanic. They water seeds planted in the in-game garden and
+count toward healing potions you can claim in the Game. Nothing else is calculated from them. The Game is not a medical or fitness app and makes no health claims.</p>
+<p><strong>When:</strong> only after you tap COUNT MY STEPS in the garden and confirm in the explanation window shown by
+the Game. Only then does the Game request the Android permission <em>Physical activity</em>
+(<code>ACTIVITY_RECOGNITION</code>). If you do not allow it, the Game does not read steps and everything else works the same.</p>
+<p><strong>Where the data is:</strong> your phone counts and keeps the steps (Google Play services). The Game stores in your save only
+the figures needed for the mechanic: steps counted today, steps collected toward the next potion, potions claimed today
+and the time of the last read. They are part of the game save (see section 4 for the cloud copy). The Game does not send steps to us or to any third party.</p>
+<p><strong>How to turn it off:</strong> use STOP COUNTING in the garden, or in Android go to Settings → Apps → Juicelings →
+Permissions → Physical activity → Don't allow. Uninstalling the Game deletes the stored data on your phone.</p>
+
+<h2>4. Cloud save — Google Play Games</h2>
+<p>The Game can sign you in to <strong>Google Play Games Services</strong> (provided by Google) and keep one saved game
+named <code>juicelings_progress</code>. It holds the same content as the save file on your phone (section 2, including the step figures above), plus a short
+description (number of jellies and your level) and your play time. The Game uploads it after progress and when it goes to the background, and downloads it
+to restore your progress on a new phone or after reinstalling. The Game tries to sign in silently at start; you can also connect
+from Settings. The saved game is stored and processed by Google under Google's privacy policy; we do not receive it and cannot access it.
+Which Google account is used is decided by Google Play Games.</p>
+<p><strong>Signing out:</strong> Settings contains a sign-out button. It stops the Game from syncing and from signing in at start-up.
+It does <strong>not</strong> delete the copy already stored by Google (see section 8) and does not delete your save on the phone.</p>
+
+<h2>4a. Purchases and no ads</h2>
+<p>The Game shows <strong>no advertising</strong> and does not use the Android advertising ID, so no advertising partner receives any information from the Game.</p>
+<p>In-app purchases in the in-game shop are processed by <strong>Google Play Billing</strong>. Google handles your payment; we receive only a purchase confirmation and never your payment details. Purchased items are stored in your game save.</p>
+
+<h2>5. App updates</h2>
+<p>If the Game was installed from Google Play, it asks Google Play whether a newer version exists (Play In-App Update, flexible update) and
+may offer to download it. This communication is between the Game and Google Play; the Game sends us nothing.</p>
+
+<h2>6. Backup by Android</h2>
+<p>The Game allows Android's automatic backup (Google Drive backup and device-to-device transfer, if enabled in your phone settings) to include the save file and settings, so progress can survive a new phone.
+This is controlled by your device and Google account settings.</p>
+
+<h2>6a. Game statistics — Firebase / Google Analytics</h2>
+<p><strong>Who and why.</strong> If you agree, the Game uses <strong>Firebase / Google Analytics</strong>, provided by <strong>Google LLC</strong>. Google acts as our processor; we decide the purpose: to see how far players get, where they lose, how often and for how long the Game is played, and what they earn and use, so that we can improve and balance the Game. The data is not used for advertising.</p>
+<p><strong>Legal basis: your consent</strong> (Article 6(1)(a) GDPR and the rules on storing and reading information on your device). Statistics are <strong>off by default</strong>: until you answer, the Game does not collect or send anything to Google Analytics. At the first start the Game shows a window with two equal buttons, "I agree" and "No, thanks"; closing it without choosing counts as No. The Game works the same with either answer.</p>
+<p><strong>Withdrawing consent.</strong> You can switch the statistics off or on at any time in the Game's Settings (<em>Game statistics</em>). Switching them off stops collection and resets the analytics data kept on your phone, so a later consent starts with a new identifier. Data already sent before you withdrew stays with Google until it expires (see "Retention" below); withdrawal does not affect the lawfulness of earlier processing. If we change the purpose or wording of the consent window, the Game asks you again. Development and test versions of the Game never collect statistics.</p>
+<p><strong>What is collected</strong> (only after consent):</p>
+<ul>
+  <li><strong>Technical data from the Firebase SDK:</strong> an app instance ID (a random identifier of this installation of the Game on your phone; it is not your name and not an advertising ID), the automatic events <code>first_open</code>, <code>session_start</code> and <code>user_engagement</code>, the version of the Game, the model of your device, the Android version, and your approximate country and language. The Game sets no user ID, name or e-mail.</li>
+  <li><strong>Game events:</strong> tutorial steps; play sessions (how long, how many, days since the previous one, how many fights, the last screen you were on); fights (mode, level, result, rounds, duration, team size and level, jellies lost); changes in your stable (a jelly captured, skipped or released, with its species, star rating, whether it has the rare colour, and stable size) and level-ups; potions and juice gained and spent (source or use, amount, size, stock afterwards, and for use on a jelly its species and a rough health band); garden actions; rewards claimed from quests and Jellearch; opening the shop; and a summary of each finished Jellearch month.</li>
+  <li><strong>Properties of your game (user properties):</strong> player level, stable size, best ladder level, whether the tutorial is finished, days since the first statistics session, active play days in the last 7 and 30 days, sessions in the last 7 days, days since the previous session, stock of potions and juice, Jellearch cards reached, and the build number of the Game.</li>
+</ul>
+<p><strong>What is not sent:</strong> your name, e-mail, the save file, your location, contacts or photos, the advertising ID, and your <strong>step count</strong> (the Game reports only how many potions came from which source, for example "steps", never the steps themselves). The Game does not use Google signals, does not share this data with Google for its other products and services, and does not use it for ad personalization. The Android advertising ID permission (<code>AD_ID</code>) is removed from the Game.</p>
+<p><strong>Retention.</strong> Event data and user data are kept in Google Analytics for <strong>2 months</strong> and then deleted. Aggregated reports that cannot be linked to a device may be kept longer.</p>
+<p><strong>Transfers outside the EU.</strong> Google may process the data in the United States and other countries outside the European Economic Area. Google relies on safeguards required by data protection law, such as the EU Standard Contractual Clauses and, where applicable, the EU–U.S. Data Privacy Framework. See Google's privacy information in the list below.</p>
+
+<h2>7. What the Game does not contain</h2>
+<p>The Game does not use a crash-reporting service or advertising, and does not send your save or settings to us. Its only analytics is the optional statistics in section 6a. If this changes, we will update this policy first.</p>
+
+<h2>8. Retention and deletion</h2>
+<ul>
+  <li><strong>On your phone:</strong> the save and settings stay until you delete them. You can clear them under Android Settings → Apps → Juicelings → Storage → Clear data, or by uninstalling.
+      Restart progress in the Game's Settings starts a new game and replaces the save. Android's own backup (section 6) may keep a copy in your Google account until you remove it there.</li>
+  <li><strong>Cloud save:</strong> we hold none and cannot delete it for you. You can delete it with Google's own controls for Google Play Games (in the Google Play Games settings you can delete your Play Games data for this game or your Play Games profile; the exact menu names are Google's and may change).
+      Signing out in the Game does not delete it.</li>
+  <li><strong>Step data:</strong> kept by your phone's Google Play services; stop recording with STOP COUNTING, or revoke the permission as described in section 3.</li>
+  <li><strong>Game statistics:</strong> kept by Google Analytics for 2 months (section 6a). Withdraw consent in Settings to stop collection and reset the analytics identifier on your phone. The consent answer and the counters stay on your phone until you clear the app's data or uninstall.</li>
+  <li><strong>Logs:</strong> the version you install from Google Play writes no play-log or performance-log file. Like any Android app it may emit brief warnings to the phone's system log (for example, a failed sign-in), which stays on the device. Development builds write diagnostic logs on the device only; the Game never sends logs anywhere.</li>
+</ul>
+
+<h2>9. Children</h2>
+<p>The Game is intended for a general audience and is <strong>not directed to children under 13</strong>.
+We do not knowingly collect personal data from children. If you believe a child has provided data, contact us and we will address it.</p>
+
+<h2>10. Your rights</h2>
+<p>Depending on your location (e.g. under the GDPR), you may have rights to access, correct, delete or restrict the processing
+of your personal data, and to withdraw consent. The Game does not send your save or settings to us. The statistics in section 6a are processed by Google as our processor under a random identifier, so we usually cannot link them to you. For the copies held by Google, please use Google's controls (section 8). You can withdraw your consent to statistics at any time in Settings, and you may also contact us.</p>
+
+<h2>11. Changes to this policy</h2>
+<p>We may update this policy; changes are shown by the effective date above. If the Game later adds other data collection, or changes what the statistics in section 6a collect, this policy will be updated first.</p>
+
+<h2>12. Contact</h2>
+<p>Questions about this policy: <a href="mailto:jan.krizek@kupiqa.cz">jan.krizek@kupiqa.cz</a></p>
+
+<h2>Third-party policies</h2>
+<ul>
+  <li>Google Play Billing — <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></li>
+  <li>Firebase / Google Analytics — <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">firebase.google.com/support/privacy</a></li>
+  <li>Google (Play Games Services, Google Play services, Google Play) — <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></li>
+</ul>
+</body>
+</html>
