@@ -36,7 +36,7 @@
 <ul>
   <li><strong>Postup ve hře v zařízení.</strong> Uložená hra (vaše jelly, úrovně, předměty, zahrádka a postup) je soubor
       v telefonu (<code>chapter.json</code> se záložní kopií) a nastavení (zvuk, hudba, vibrace, jazyk a podobné volby) jsou
-      v androidovém <code>PlayerPrefs</code>. Tyto údaje zůstávají v zařízení a nejsou posílány nám. Neobsahují jméno, e-mail ani kontakt.</li>
+      v androidovém <code>PlayerPrefs</code>. Tyto údaje zůstávají v zařízení a nejsou posílány nám. Neobsahují vaše jméno, e-mail ani kontakt; jediná jména v nich jsou ta, která dáte svým jelly (volný text, který sami napíšete), dále náhodné identifikátory hry a této instalace (nespojené s vaší identitou) a záznam o vašich nákupech (oddíl 4a). Pokud se přihlásíte do Google Play Games, kopíruje se tento soubor i do Googlu (oddíl 4).</li>
   <li><strong>Počet kroků</strong> (jen pokud to zapnete). Viz oddíl 3.</li>
   <li><strong>Cloudová záloha</strong> (jen pokud se přihlásíte do Google Play Games). Viz oddíl 4.</li>
   <li><strong>Statistiky hry</strong> (jen pokud souhlasíte). Viz oddíl 6a. Vaše odpověď (ano, ne), její datum a několik počítadel pro tyto statistiky (například počet herních seancí a dny hraní za posledních 30 dní, bez denní doby) jsou uložené v telefonu v <code>PlayerPrefs</code>, ne v uložené hře.</li>
@@ -58,7 +58,7 @@ k léčivým lahvičkám, které si ve hře můžete vyzvednout. Nic jiného se 
 vyžádá systémové oprávnění <em>Fyzická aktivita</em> (<code>ACTIVITY_RECOGNITION</code>). Když oprávnění nedáte, hra kroky nečte a vše ostatní funguje stejně.</p>
 <p><strong>Kde jsou data:</strong> kroky počítá a uchovává váš telefon (Služby Google Play). Hra si do uložené hry zapíše jen údaje
 potřebné pro mechaniku: kroky započítané dnes, kroky nasbírané k další lahvičce, počet dnes vyzvednutých lahviček a čas posledního načtení.
-Jsou součástí uložené hry (viz oddíl 4 o cloudové kopii). Hra kroky neposílá nám ani třetím stranám.</p>
+Jsou součástí uložené hry (viz oddíl 4 o cloudové kopii). Hra kroky neposílá nám, do analytiky ani jiné třetí straně, s jednou výjimkou: protože jsou tyto údaje součástí uložené hry, jsou i v dobrovolné cloudové kopii u Googlu, pokud se přihlásíte do Google Play Games (oddíl 4). Hra neukládá historii jednotlivých kroků, jen výše uvedené údaje.</p>
 <p><strong>Jak to vypnout:</strong> tlačítkem STOP COUNTING v zahrádce, nebo v Androidu Nastavení → Aplikace → Juicelings →
 Oprávnění → Fyzická aktivita → Zakázat. Odinstalováním hry se uložené údaje v telefonu smažou.</p>
 
@@ -69,12 +69,14 @@ popis (počet jelly a vaše úroveň) a dobu hraní. Hra ji nahrává po postupu
 aby obnovila postup na novém telefonu nebo po přeinstalaci. Hra se při startu zkusí přihlásit tiše; můžete se také připojit v Nastavení.
 Uloženou hru ukládá a zpracovává Google podle svých zásad ochrany soukromí; k nám nechodí a nemáme k ní přístup.
 Který účet Google se použije, určuje Google Play Games.</p>
+<p><strong>Co zpracovává Google Play Games Services.</strong> Po přihlášení Google Play Games Services (SDK Play Games ve hře) zpracovává podle zásad ochrany soukromí Googlu: vaše přihlášení do Play Games, vaše Player ID a herní profil (například herní jméno a avatar), výše popsaný snímek uložené hry a technickou diagnostiku služby. Hra používá přihlášení jen pro přístup k uložené hře; nečte ani neukládá vaše jméno ani avatar a nepoužívá úspěchy, žebříčky ani přátele z Play Games. Hra je plně hratelná i bez přihlášení.
 <p><strong>Odhlášení:</strong> v Nastavení je tlačítko pro odhlášení. Hra pak přestane synchronizovat a přestane se při startu přihlašovat.
 Odhlášení <strong>nesmaže</strong> kopii, kterou už Google drží (viz oddíl 8), ani vaši uloženou hru v telefonu.</p>
 
 <h2>4a. Nákupy a žádné reklamy</h2>
 <p>Hra nezobrazuje <strong>žádné reklamy</strong> a nepoužívá reklamní ID Androidu, takže žádný reklamní partner z hry nezískává žádné informace.</p>
-<p>Nákupy v aplikaci v herním obchodě zpracovává <strong>Google Play Billing</strong>. Platbu vyřizuje Google; my dostáváme jen potvrzení o nákupu a nikdy ne vaše platební údaje. Zakoupené položky jsou uloženy ve vaší uložené hře.</p>
+<p>Nákupy v aplikaci v herním obchodě zpracovává <strong>Google Play Billing</strong>. Platbu vyřizuje Google; my dostáváme jen potvrzení o nákupu a nikdy ne vaše platební údaje. </p>
+<p>U každého nákupu si hra ukládá záznam v uložené hře: ID objednávky Google Play, produkt, čas nákupu a zda byl připsán. Záznam nám umožňuje obnovit koupené věci na novém telefonu a chrání před dvojím připsáním téhož nákupu. Protože je součástí uložené hry, je i v cloudové kopii u Googlu, pokud se přihlásíte do Google Play Games (oddíl 4). Záznam neobsahuje platební údaje, jméno ani e-mail.</p>
 
 <h2>5. Aktualizace hry</h2>
 <p>Pokud byla hra nainstalována z Google Play, zeptá se Google Play, zda existuje novější verze (Play In-App Update, flexibilní aktualizace),
@@ -113,8 +115,8 @@ aby postup přežil přechod na nový telefon. To řídí nastavení vašeho za�
 </ul>
 
 <h2>9. Děti</h2>
-<p>Hra je určena široké veřejnosti a <strong>není zaměřena na děti do 13 let</strong>. Vědomě neshromažďujeme osobní údaje dětí.
-Pokud se domníváte, že nám dítě údaje poskytlo, kontaktujte nás a věc vyřešíme.</p>
+<p>Hra je určena hráčům od <strong>16 let</strong> (cílová skupina 16+) a není zaměřena na děti.
+Statistiky hry (oddíl 6a) vyžadují váš souhlas a věk, od kterého jej můžete udělit sami, určuje národní právo (v České republice 15 let). Pokud jste mladší, souhlas se statistikami neudělujte a nejdřív se zeptejte rodiče či zákonného zástupce. Vědomě neshromažďujeme osobní údaje dětí. Pokud se domníváte, že nám dítě údaje poskytlo, kontaktujte nás a věc vyřešíme.</p>
 
 <h2>10. Vaše práva</h2>
 <p>V závislosti na místě pobytu (např. podle GDPR) můžete mít právo na přístup, opravu, výmaz nebo omezení zpracování svých osobních údajů
