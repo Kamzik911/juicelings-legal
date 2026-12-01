@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juicelings: Fruit Battles — Smazání dat</title>
+<style>
+  body { font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+         max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; color: #1a1a2e; line-height: 1.6; }
+  h1 { font-size: 1.8rem; }
+  h2 { font-size: 1.2rem; margin-top: 2rem; }
+  code { background: #f0f0f5; padding: 1px 5px; border-radius: 4px; }
+  a { color: #2b6fdb; }
+  .muted { color: #666; font-size: 0.9rem; }
+  ul, ol { padding-left: 1.3rem; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #ddd; padding: 6px 8px; text-align: left; vertical-align: top; }
+</style>
+</head>
+<body>
+<p class="muted"><a href="delete-data.html">English</a> · Česky · <a href="cs.html">Zásady ochrany osobních údajů</a></p>
+<h1>Smazání dat — Juicelings: Fruit Battles</h1>
+<p>Tato stránka popisuje, jak smazat data androidové hry <strong>Juicelings: Fruit Battles</strong>
+(balíček <code>com.juicelings.game</code>), jejímž vydavatelem je <strong>Jan Křížek</strong>. Hra nemá vlastní účty;
+přihlášení přes Google Play Games je volitelné a slouží jen ke cloudové záloze.</p>
+
+<h2>1. Smažte data sami (nejrychlejší)</h2>
+<ol>
+  <li><strong>Data hry v telefonu:</strong> Nastavení Androidu → Aplikace → Juicelings → Úložiště → Vymazat data, nebo hru odinstalujte.
+      Smaže se uložená hra, nastavení, odpověď ke statistikám i diagnostický log v telefonu.</li>
+  <li><strong>Začít ve hře znovu:</strong> Nastavení → <em>Začít od začátku</em> smaže současnou hru včetně věcí koupených v obchodě
+      a nahradí uloženou hru v telefonu i v cloudové záloze novou hrou.</li>
+  <li><strong>Cloudová záloha (Google Play Games):</strong> na našich serverech ji nedržíme. Smažete ji nástroji Googlu:
+      v nastavení Google Play Games lze smazat data Play Games této hry nebo celý profil Play Games
+      (názvy nabídek určuje Google a mohou se měnit). Odhlášení ve hře zálohu nesmaže.</li>
+  <li><strong>Statistiky hry (Firebase / Google Analytics):</strong> ve hře Nastavení → vypnout <em>Statistiky hry</em>.
+      Sběr se zastaví a analytický identifikátor v telefonu se vynuluje.</li>
+  <li><strong>Počítání kroků:</strong> v zahradě použijte STOP COUNTING, nebo odeberte oprávnění k fyzické aktivitě v nastavení Androidu.</li>
+</ol>
+
+<h2>2. Požádejte nás o smazání</h2>
+<p>Pošlete e-mail na <a href="mailto:jan.krizek@kupiqa.cz?subject=Juicelings%20smaz%C3%A1n%C3%AD%20dat">jan.krizek@kupiqa.cz</a>
+s předmětem <em>Juicelings smazání dat</em>. Abychom vaše statistiky našli, přiložte prosím <strong>řádek s verzí (build)</strong>
+z Nastavení hry a pokud můžete, datum instalace. Odpovíme do 30 dnů a smažeme statistiky spojené s vaším zařízením,
+které dokážeme dohledat. Heslo ani platební údaje nepotřebujeme a nikdy o ně nežádáme.</p>
+
+<h2>3. Co se smaže a co zůstane</h2>
+<table>
+  <tr><th>Data</th><th>Kde</th><th>Smazání / uchování</th></tr>
+  <tr><td>Uložená hra, nastavení, počítadla kroků v uložené hře, jména vašich jelly, záznamy nákupů</td><td>Váš telefon; cloudová záloha, pokud jste přihlášeni do Google Play Games</td><td>Smažete postupem z oddílu 1 (telefon: Vymazat data / odinstalace; cloud: nastavení Google Play Games). Záloha Androidu může kopii ponechat ve vašem účtu Google, dokud ji tam neodstraníte.</td></tr>
+  <tr><td>Statistiky hry</td><td>Google Analytics (jen s vaším souhlasem)</td><td>Mažou se automaticky po <strong>2 měsících</strong>, na žádost dříve. Souhrnné přehledy, které nelze spojit se zařízením, mohou zůstat.</td></tr>
+  <tr><td>Diagnostický log</td><td>Jen váš telefon</td><td>Smaže se s Vymazat data / odinstalací. Kopii, kterou nám sami pošlete e-mailem, smažeme na žádost, nejpozději po 6 měsících.</td></tr>
+  <tr><td>Nákupy a platby</td><td>Google Play</td><td>Uchovává Google podle svých pravidel (historie objednávek, daňové a účetní povinnosti). Platební údaje nikdy nedostáváme.</td></tr>
+</table>
+
+<p class="muted">Podrobnosti: <a href="cs.html">Zásady ochrany osobních údajů</a>, oddíl 8. Kontakt: <a href="mailto:jan.krizek@kupiqa.cz">jan.krizek@kupiqa.cz</a></p>
+</body>
+</html>
