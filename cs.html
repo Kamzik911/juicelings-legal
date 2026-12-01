@@ -26,7 +26,7 @@
 <h2>1. Ve zkratce</h2>
 <ul>
   <li>Hra nemá <strong>vlastní účet</strong> ani náš server. Váš postup a nastavení k nám nechodí.</li>
-  <li>Hra nezobrazuje <strong>žádné reklamy</strong> a nepoužívá <strong>reklamní ID</strong>. V herním obchodě nabízí <strong>nákupy v aplikaci</strong> přes Google Play Billing. Nepoužíváme hlášení pádů.</li>
+  <li>Hra nezobrazuje <strong>žádné reklamy</strong> a nepoužívá <strong>reklamní ID</strong>. V herním obchodě nabízí <strong>nákupy v aplikaci</strong> přes Google Play Billing; údaje o nákupu se navíc posílají společnosti Unity Technologies (Unity In-App Purchasing), a to bez ohledu na vaši volbu u statistik (oddíl 4a). Nepoužíváme hlášení pádů.</li>
   <li><strong>Statistiky hry</strong> (Firebase / Google Analytics, poskytuje Google) se sbírají <strong>jen s vaším souhlasem</strong>. Jsou <strong>ve výchozím stavu vypnuté</strong>; hra se zeptá jednou při prvním spuštění a volbu můžete kdykoli změnit v Nastavení (oddíl 6a).</li>
   <li>Váš postup je uložen v telefonu. Když se přihlásíte do Google Play Games, uloží se kopie také jako uložená hra Google Play Games, kterou drží Google.</li>
   <li>Pokud se rozhodnete počítat kroky, hra čte z telefonu počet kroků (nic jiného), aby zalévala semínka a dávala léčivé lahvičky.</li>
@@ -76,6 +76,7 @@ Odhlášení <strong>nesmaže</strong> kopii, kterou už Google drží (viz odd�
 <h2>4a. Nákupy a žádné reklamy</h2>
 <p>Hra nezobrazuje <strong>žádné reklamy</strong> a nepoužívá reklamní ID Androidu, takže žádný reklamní partner z hry nezískává žádné informace.</p>
 <p>Nákupy v aplikaci v herním obchodě zpracovává <strong>Google Play Billing</strong>. Platbu vyřizuje Google; my dostáváme jen potvrzení o nákupu a nikdy ne vaše platební údaje. </p>
+<p><strong>Unity In-App Purchasing (Unity Technologies).</strong> Hra používá k provozu nákupů knihovnu Unity In-App Purchasing. Při každém pokusu o nákup a při každém nákupu knihovna posílá údaje společnosti <strong>Unity Technologies</strong> (servery <code>prd.insights.analytics.unity3d.com</code>): produkt (SKU) a cenu, identifikátor transakce Google Play (purchase token) a nákupní data a podpis od Googlu, model zařízení, verzi Androidu, jazyk a národní prostředí, ID a verzi aplikace a náhodný identifikátor seance. Unity také vidí vaši IP adresu a odvozuje z ní přibližnou zemi. Neobdrží reklamní ID, vaše jméno ani e-mail, uloženou hru ani údaje o platební kartě. <strong>Účel:</strong> zpracování a ověření nákupů a provozní analytika a reporting tržeb společnosti Unity. <strong>Posílá se při každém nákupu bez ohledu na vaši odpověď u statistik hry:</strong> volba v oddílu 6a se týká jen Firebase / Google Analytics a toto vypnout nemůže, protože Unity tyto údaje potřebuje k provozu nákupní služby. Pokud nic nekoupíte, knihovna Unity nic neposílá. Unity může údaje zpracovávat i mimo Evropský hospodářský prostor; záruky, o které se opírá, viz zásady soukromí Unity (odkaz v seznamu níže). O výmaz nákupních údajů držených Unity požádejte nás (oddíl 12) a žádost Unity předáme.</p>
 <p>U každého nákupu si hra ukládá záznam v uložené hře: ID objednávky Google Play, produkt, čas nákupu a zda byl připsán. Záznam nám umožňuje obnovit koupené věci na novém telefonu a chrání před dvojím připsáním téhož nákupu. Protože je součástí uložené hry, je i v cloudové kopii u Googlu, pokud se přihlásíte do Google Play Games (oddíl 4). Záznam neobsahuje platební údaje, jméno ani e-mail.</p>
 
 <h2>5. Aktualizace hry</h2>
@@ -88,7 +89,7 @@ aby postup přežil přechod na nový telefon. To řídí nastavení vašeho za�
 
 <h2>6a. Statistiky hry — Firebase / Google Analytics</h2>
 <p><strong>Kdo a proč.</strong> Pokud souhlasíte, hra používá <strong>Firebase / Google Analytics</strong>, který poskytuje <strong>Google LLC</strong>. Google je naším zpracovatelem; účel určujeme my: vidět, jak daleko hráči dojdou, kde prohrávají, jak často a jak dlouho hru hrají a co získají a použijí, abychom hru mohli zlepšovat a vyvažovat. Údaje se nepoužívají k reklamě.</p>
-<p><strong>Právní základ: váš souhlas</strong> (čl. 6 odst. 1 písm. a) GDPR a pravidla pro ukládání a čtení informací v zařízení). Statistiky jsou <strong>ve výchozím stavu vypnuté</strong>: dokud neodpovíte, hra nic nesbírá a nic do Google Analytics neposílá. Při prvním spuštění hra ukáže okno se dvěma stejnými tlačítky, „Souhlasím“ a „Ne, děkuji“; zavření okna bez volby se počítá jako Ne. Hra funguje stejně s oběma odpověďmi.</p>
+<p><strong>Právní základ: váš souhlas</strong> (čl. 6 odst. 1 písm. a) GDPR a pravidla pro ukládání a čtení informací v zařízení). Statistiky jsou <strong>ve výchozím stavu vypnuté</strong>: dokud neodpovíte, hra nic nesbírá a nic do Google Analytics neposílá. Tato volba se týká jen Firebase / Google Analytics; neovlivňuje údaje o nákupech, které se posílají Google Play a Unity (oddíl 4a) a jsou nutné k uskutečnění nákupu. Při prvním spuštění hra ukáže okno se dvěma stejnými tlačítky, „Souhlasím“ a „Ne, děkuji“; zavření okna bez volby se počítá jako Ne. Hra funguje stejně s oběma odpověďmi.</p>
 <p><strong>Odvolání souhlasu.</strong> Statistiky můžete kdykoli vypnout nebo zapnout v Nastavení hry (<em>Statistiky hry</em>). Vypnutí zastaví sběr a vynuluje analytická data uložená v telefonu, takže další souhlas začne s novým identifikátorem. Údaje odeslané před odvoláním zůstávají u Googlu, dokud nevyprší (viz „Uchovávání“ níže); odvolání nemá vliv na zákonnost dřívějšího zpracování. Pokud změníme účel nebo znění okna se souhlasem, hra se zeptá znovu. Vývojářské a testovací verze hry statistiky nikdy nesbírají.</p>
 <p><strong>Co se sbírá</strong> (jen po souhlasu):</p>
 <ul>
@@ -101,7 +102,7 @@ aby postup přežil přechod na nový telefon. To řídí nastavení vašeho za�
 <p><strong>Předání mimo EU.</strong> Google může údaje zpracovávat ve Spojených státech a dalších zemích mimo Evropský hospodářský prostor. Google se opírá o záruky vyžadované právem na ochranu osobních údajů, například standardní smluvní doložky EU a případně rámec EU–USA pro ochranu osobních údajů (EU–U.S. Data Privacy Framework). Viz informace Googlu o soukromí v seznamu níže.</p>
 
 <h2>7. Co hra neobsahuje</h2>
-<p>Hra nepoužívá službu pro hlášení pádů ani reklamu a neposílá nám uloženou hru ani nastavení. Jedinou analytikou jsou volitelné statistiky z oddílu 6a. Pokud se to změní, tyto zásady nejdříve aktualizujeme.</p>
+<p>Hra nepoužívá službu pro hlášení pádů ani reklamu a neposílá nám uloženou hru ani nastavení. Jedinou analytikou, kterou sami používáme, jsou volitelné statistiky z oddílu 6a; odděleně získává nákupní údaje nákupní služba Unity (oddíl 4a). Pokud se to změní, tyto zásady nejdříve aktualizujeme.</p>
 
 <h2>8. Uchování a smazání údajů</h2>
 <ul>
@@ -110,6 +111,7 @@ aby postup přežil přechod na nový telefon. To řídí nastavení vašeho za�
   <li><strong>Cloudová záloha:</strong> žádnou nedržíme a nemůžeme ji za vás smazat. Smazat ji můžete vlastními nástroji Googlu pro Google Play Games (v nastavení Google Play Games lze smazat data Play Games pro tuto hru nebo váš profil Play Games; názvy nabídek určuje Google a mohou se měnit).
       Odhlášení ve hře ji nesmaže.</li>
   <li><strong>Data o krocích:</strong> uchovávají Služby Google Play ve vašem telefonu; záznam zastavíte tlačítkem STOP COUNTING nebo odebráním oprávnění podle oddílu 3.</li>
+  <li><strong>Nákupní údaje u Unity:</strong> sami je smazat nemůžeme; napište nám (oddíl 12) a žádost Unity předáme.</li>
   <li><strong>Statistiky hry:</strong> uchovává Google Analytics 2 měsíce (oddíl 6a). Odvoláním souhlasu v Nastavení zastavíte sběr a vynulujete analytický identifikátor v telefonu. Odpověď se souhlasem a počítadla zůstávají v telefonu, dokud nesmažete data aplikace nebo ji neodinstalujete.</li>
   <li><strong>Protokoly:</strong> verze nainstalovaná z Google Play nezapisuje soubor s herním ani výkonovým protokolem. Jako každá androidová aplikace může vypsat stručná varování do systémového protokolu telefonu (například neúspěšné přihlášení), který zůstává v zařízení. Vývojářské sestavení zapisuje diagnostické protokoly jen v zařízení; hra protokoly nikam neposílá.</li>
 </ul>
@@ -121,7 +123,7 @@ Statistiky hry (oddíl 6a) vyžadují váš souhlas a věk, od kterého jej mů�
 <h2>10. Vaše práva</h2>
 <p>V závislosti na místě pobytu (např. podle GDPR) můžete mít právo na přístup, opravu, výmaz nebo omezení zpracování svých osobních údajů
 a na odvolání souhlasu. Hra k nám neposílá uloženou hru ani nastavení. Statistiky z oddílu 6a zpracovává Google jako náš zpracovatel pod náhodným identifikátorem, takže je obvykle nedokážeme spojit s vámi.
-Ohledně kopií držených Googlem použijte nástroje Googlu (oddíl 8). Souhlas se statistikami můžete kdykoli odvolat v Nastavení a můžete nás také kontaktovat.</p>
+Ohledně kopií držených Googlem použijte nástroje Googlu (oddíl 8). Nákupní údaje držené Unity (oddíl 4a) lze žádat přes nás. Souhlas se statistikami můžete kdykoli odvolat v Nastavení a můžete nás také kontaktovat.</p>
 
 <h2>11. Změny těchto zásad</h2>
 <p>Zásady můžeme aktualizovat; změny poznáte podle data účinnosti výše. Pokud hra později přidá jiné shromažďování údajů nebo změní, co sbírají statistiky z oddílu 6a, zásady aktualizujeme předem.</p>
@@ -132,6 +134,7 @@ Ohledně kopií držených Googlem použijte nástroje Googlu (oddíl 8). Souhla
 <h2>Zásady třetích stran</h2>
 <ul>
   <li>Google Play Billing — <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></li>
+  <li>Unity Technologies (Unity In-App Purchasing) — <a href="https://unity.com/legal/privacy-policy" target="_blank" rel="noopener">unity.com/legal/privacy-policy</a></li>
   <li>Firebase / Google Analytics — <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">firebase.google.com/support/privacy</a></li>
   <li>Google (Play Games Services, Služby Google Play, Google Play) — <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></li>
 </ul>

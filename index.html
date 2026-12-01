@@ -27,7 +27,7 @@ information when you play.</p>
 <h2>1. In short</h2>
 <ul>
   <li>The Game has <strong>no account</strong> of its own and no server of ours. Your progress and settings are not sent to us.</li>
-  <li>The Game shows <strong>no ads</strong> and uses <strong>no advertising ID</strong>. It offers <strong>in-app purchases</strong> in the in-game shop through Google Play Billing. We use no crash-reporting software.</li>
+  <li>The Game shows <strong>no ads</strong> and uses <strong>no advertising ID</strong>. It offers <strong>in-app purchases</strong> in the in-game shop through Google Play Billing; the purchase data is also sent to Unity Technologies (Unity In-App Purchasing), regardless of your statistics choice (section 4a). We use no crash-reporting software.</li>
   <li><strong>Game statistics</strong> (Firebase / Google Analytics, provided by Google) are collected <strong>only if you agree</strong>. They are <strong>off by default</strong>; the Game asks you once at the first start, and you can change your choice at any time in Settings (section 6a).</li>
   <li>Your progress is stored on your phone. If you sign in to Google Play Games, a copy is also stored as a Google Play Games saved game, which is held by Google.</li>
   <li>If you choose to count steps, the Game reads your phone's step count (only that) to water seeds and earn healing potions.</li>
@@ -81,6 +81,7 @@ It does <strong>not</strong> delete the copy already stored by Google (see secti
 <h2>4a. Purchases and no ads</h2>
 <p>The Game shows <strong>no advertising</strong> and does not use the Android advertising ID, so no advertising partner receives any information from the Game.</p>
 <p>In-app purchases in the in-game shop are processed by <strong>Google Play Billing</strong>. Google handles your payment; we receive only a purchase confirmation and never your payment details. </p>
+<p><strong>Unity In-App Purchasing (Unity Technologies).</strong> The Game uses Unity's In-App Purchasing library to run purchases. With every purchase attempt and purchase, the library sends data to <strong>Unity Technologies</strong> (servers at <code>prd.insights.analytics.unity3d.com</code>): the product (SKU) and price, the Google Play transaction identifier (purchase token) and the Google purchase data and signature, the model of your device, the Android version, your language and locale, the app ID and version of the Game, and a random session identifier. Unity also sees your IP address and derives your approximate country from it. It does not receive an advertising ID, your name or e-mail, your save or your payment card details. <strong>Purpose:</strong> processing and verifying purchases, and Unity's operational analytics and revenue reporting. <strong>This is sent with every purchase regardless of your answer about game statistics:</strong> your choice in section 6a concerns only Firebase / Google Analytics and cannot switch this off, because Unity needs this data to run the purchase service. If you never buy anything, this library sends nothing to Unity. Unity may process the data outside the European Economic Area; see Unity's privacy policy (linked in the list below) for the safeguards it uses. To ask for deletion of purchase data held by Unity, contact us (section 12) and we will pass the request on to Unity.</p>
 <p>For each purchase the Game keeps a record in your game save: the Google Play order ID, the product, the time of the purchase and whether it has been credited. The record lets us restore what you bought on a new phone and prevents the same purchase from being credited twice. Because it is part of the save, it is also in the cloud copy held by Google if you sign in to Google Play Games (section 4). The record contains no payment details and no name or email.</p>
 
 <h2>5. App updates</h2>
@@ -93,7 +94,7 @@ This is controlled by your device and Google account settings.</p>
 
 <h2>6a. Game statistics — Firebase / Google Analytics</h2>
 <p><strong>Who and why.</strong> If you agree, the Game uses <strong>Firebase / Google Analytics</strong>, provided by <strong>Google LLC</strong>. Google acts as our processor; we decide the purpose: to see how far players get, where they lose, how often and for how long the Game is played, and what they earn and use, so that we can improve and balance the Game. The data is not used for advertising.</p>
-<p><strong>Legal basis: your consent</strong> (Article 6(1)(a) GDPR and the rules on storing and reading information on your device). Statistics are <strong>off by default</strong>: until you answer, the Game does not collect or send anything to Google Analytics. At the first start the Game shows a window with two equal buttons, "I agree" and "No, thanks"; closing it without choosing counts as No. The Game works the same with either answer.</p>
+<p><strong>Legal basis: your consent</strong> (Article 6(1)(a) GDPR and the rules on storing and reading information on your device). Statistics are <strong>off by default</strong>: until you answer, the Game does not collect or send anything to Google Analytics. This choice concerns only Firebase / Google Analytics; it does not affect the data sent for purchases to Google Play and to Unity (section 4a), which is needed to make a purchase. At the first start the Game shows a window with two equal buttons, "I agree" and "No, thanks"; closing it without choosing counts as No. The Game works the same with either answer.</p>
 <p><strong>Withdrawing consent.</strong> You can switch the statistics off or on at any time in the Game's Settings (<em>Game statistics</em>). Switching them off stops collection and resets the analytics data kept on your phone, so a later consent starts with a new identifier. Data already sent before you withdrew stays with Google until it expires (see "Retention" below); withdrawal does not affect the lawfulness of earlier processing. If we change the purpose or wording of the consent window, the Game asks you again. Development and test versions of the Game never collect statistics.</p>
 <p><strong>What is collected</strong> (only after consent):</p>
 <ul>
@@ -106,7 +107,7 @@ This is controlled by your device and Google account settings.</p>
 <p><strong>Transfers outside the EU.</strong> Google may process the data in the United States and other countries outside the European Economic Area. Google relies on safeguards required by data protection law, such as the EU Standard Contractual Clauses and, where applicable, the EU–U.S. Data Privacy Framework. See Google's privacy information in the list below.</p>
 
 <h2>7. What the Game does not contain</h2>
-<p>The Game does not use a crash-reporting service or advertising, and does not send your save or settings to us. Its only analytics is the optional statistics in section 6a. If this changes, we will update this policy first.</p>
+<p>The Game does not use a crash-reporting service or advertising, and does not send your save or settings to us. The only analytics we ourselves use is the optional statistics in section 6a; separately, Unity's purchase service receives purchase data (section 4a). If this changes, we will update this policy first.</p>
 
 <h2>8. Retention and deletion</h2>
 <ul>
@@ -115,6 +116,7 @@ This is controlled by your device and Google account settings.</p>
   <li><strong>Cloud save:</strong> we hold none and cannot delete it for you. You can delete it with Google's own controls for Google Play Games (in the Google Play Games settings you can delete your Play Games data for this game or your Play Games profile; the exact menu names are Google's and may change).
       Signing out in the Game does not delete it.</li>
   <li><strong>Step data:</strong> kept by your phone's Google Play services; stop recording with STOP COUNTING, or revoke the permission as described in section 3.</li>
+  <li><strong>Purchase data at Unity:</strong> we cannot delete it ourselves; contact us (section 12) and we will forward your request to Unity.</li>
   <li><strong>Game statistics:</strong> kept by Google Analytics for 2 months (section 6a). Withdraw consent in Settings to stop collection and reset the analytics identifier on your phone. The consent answer and the counters stay on your phone until you clear the app's data or uninstall.</li>
   <li><strong>Logs:</strong> the version you install from Google Play writes no play-log or performance-log file. Like any Android app it may emit brief warnings to the phone's system log (for example, a failed sign-in), which stays on the device. Development builds write diagnostic logs on the device only; the Game never sends logs anywhere.</li>
 </ul>
@@ -125,7 +127,7 @@ Game statistics (section 6a) need your consent, and the age at which you can giv
 
 <h2>10. Your rights</h2>
 <p>Depending on your location (e.g. under the GDPR), you may have rights to access, correct, delete or restrict the processing
-of your personal data, and to withdraw consent. The Game does not send your save or settings to us. The statistics in section 6a are processed by Google as our processor under a random identifier, so we usually cannot link them to you. For the copies held by Google, please use Google's controls (section 8). You can withdraw your consent to statistics at any time in Settings, and you may also contact us.</p>
+of your personal data, and to withdraw consent. The Game does not send your save or settings to us. The statistics in section 6a are processed by Google as our processor under a random identifier, so we usually cannot link them to you. For the copies held by Google, please use Google's controls (section 8). Purchase data held by Unity (section 4a) can be requested through us. You can withdraw your consent to statistics at any time in Settings, and you may also contact us.</p>
 
 <h2>11. Changes to this policy</h2>
 <p>We may update this policy; changes are shown by the effective date above. If the Game later adds other data collection, or changes what the statistics in section 6a collect, this policy will be updated first.</p>
@@ -136,6 +138,7 @@ of your personal data, and to withdraw consent. The Game does not send your save
 <h2>Third-party policies</h2>
 <ul>
   <li>Google Play Billing — <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></li>
+  <li>Unity Technologies (Unity In-App Purchasing) — <a href="https://unity.com/legal/privacy-policy" target="_blank" rel="noopener">unity.com/legal/privacy-policy</a></li>
   <li>Firebase / Google Analytics — <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">firebase.google.com/support/privacy</a></li>
   <li>Google (Play Games Services, Google Play services, Google Play) — <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></li>
 </ul>
