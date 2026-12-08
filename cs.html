@@ -18,7 +18,7 @@
 <body>
 <p class="muted"><a href="index.html">English</a> · Česky</p>
 <h1>Zásady ochrany osobních údajů — Juicelings: Fruit Battles</h1>
-<p class="muted">Účinné od: 1. prosince 2026</p>
+<p class="muted">Účinné od: 8. prosince 2026</p>
 
 <p>Tyto zásady vysvětlují, jak se s informacemi zachází v androidové hře <strong>Juicelings: Fruit Battles</strong> (balíček
 <code>com.juicelings.game</code>; dále „hra“, „my“), jejímž vydavatelem je <strong>Jan Křížek</strong>.</p>
@@ -26,7 +26,7 @@
 <h2>1. Ve zkratce</h2>
 <ul>
   <li>Hra nemá <strong>vlastní účet</strong> ani náš server. Váš postup a nastavení k nám nechodí.</li>
-  <li>Hra nezobrazuje <strong>žádné reklamy</strong> a nepoužívá <strong>reklamní ID</strong>. V herním obchodě nabízí <strong>nákupy v aplikaci</strong> přes Google Play Billing. Nepoužíváme hlášení pádů.</li>
+  <li>Hra nezobrazuje <strong>žádné reklamy</strong> a nepoužívá <strong>reklamní ID</strong>. V herním obchodě nabízí <strong>nákupy v aplikaci</strong> přes Google Play Billing. Hlášení pádů (Firebase Crashlytics, poskytuje Google) se posílají jen s tím samým souhlasem jako statistiky (oddíl 6a).</li>
   <li><strong>Statistiky hry</strong> (Firebase / Google Analytics, poskytuje Google) se sbírají <strong>jen s vaším souhlasem</strong>. Jsou <strong>ve výchozím stavu vypnuté</strong>; hra se zeptá jednou při prvním spuštění a volbu můžete kdykoli změnit v Nastavení (oddíl 6a).</li>
   <li>Váš postup je uložen v telefonu. Když se přihlásíte do Google Play Games, uloží se kopie také jako uložená hra Google Play Games, kterou drží Google.</li>
   <li>Pokud se rozhodnete počítat kroky, hra čte z telefonu počet kroků (nic jiného), aby zalévala semínka a dávala léčivé lahvičky.</li>
@@ -39,6 +39,7 @@
       v androidovém <code>PlayerPrefs</code>. Tyto údaje zůstávají v zařízení a nejsou posílány nám. Neobsahují vaše jméno, e-mail ani kontakt; jediná jména v nich jsou ta, která dáte svým jelly (volný text, který sami napíšete), dále náhodné identifikátory hry a této instalace (nespojené s vaší identitou) a záznam o vašich nákupech (oddíl 4a). Pokud se přihlásíte do Google Play Games, kopíruje se tento soubor i do Googlu (oddíl 4).</li>
   <li><strong>Počet kroků</strong> (jen pokud to zapnete). Viz oddíl 3.</li>
   <li><strong>Cloudová záloha</strong> (jen pokud se přihlásíte do Google Play Games). Viz oddíl 4.</li>
+  <li><strong>Hlášení pádů (jen pokud souhlasíte).</strong> Viz oddíl 6a.</li>
   <li><strong>Statistiky hry</strong> (jen pokud souhlasíte). Viz oddíl 6a. Vaše odpověď (ano, ne), její datum a několik počítadel pro tyto statistiky (například počet herních seancí a dny hraní za posledních 30 dní, bez denní doby) jsou uložené v telefonu v <code>PlayerPrefs</code>, ne v uložené hře.</li>
   <li><strong>Soubor s časy soubojů.</strong> Po každém souboji hra připíše do souboru v telefonu (<code>fight_timings.csv</code>) jeden řádek:
       datum, druh souboje, výsledek, počet kol a kolik sekund trval souboj a jednotlivá kola. Neobsahuje osobní údaje,
@@ -76,7 +77,7 @@ Odhlášení <strong>nesmaže</strong> kopii, kterou už Google drží (viz odd�
 <h2>4a. Nákupy a žádné reklamy</h2>
 <p>Hra nezobrazuje <strong>žádné reklamy</strong> a nepoužívá reklamní ID Androidu, takže žádný reklamní partner z hry nezískává žádné informace.</p>
 <p>Nákupy v aplikaci v herním obchodě zpracovává <strong>Google Play Billing</strong>. Platbu vyřizuje Google; my dostáváme jen potvrzení o nákupu a nikdy ne vaše platební údaje. </p>
-<p>U každého nákupu si hra ukládá záznam v uložené hře: ID objednávky Google Play, produkt, čas nákupu a zda byl připsán. Záznam nám umožňuje obnovit koupené věci na novém telefonu a chrání před dvojím připsáním téhož nákupu. Protože je součástí uložené hry, je i v cloudové kopii u Googlu, pokud se přihlásíte do Google Play Games (oddíl 4). Záznam neobsahuje platební údaje, jméno ani e-mail.</p>
+<p>U každého nákupu si hra ukládá záznam v uložené hře: ID objednávky Google Play, produkt, čas nákupu a zda byl připsán. Záznam nám umožňuje obnovit koupené věci na novém telefonu a chrání před dvojím připsáním téhož nákupu. Protože je součástí uložené hry, je i v cloudové kopii u Googlu, pokud se přihlásíte do Google Play Games (oddíl 4). Záznam neobsahuje platební údaje, jméno ani e-mail. Pokud jste souhlasili se statistikami (oddíl 6a), posílá se produkt, cena, měna a číslo objednávky nákupu také do Google Analytics jako statistická událost.</p>
 
 <h2>5. Aktualizace hry</h2>
 <p>Pokud byla hra nainstalována z Google Play, zeptá se Google Play, zda existuje novější verze (Play In-App Update, flexibilní aktualizace),
@@ -86,22 +87,23 @@ a může nabídnout její stažení. Tato komunikace probíhá mezi hrou a Googl
 <p>Hra povoluje, aby automatické zálohování Androidu (záloha na Disk Google a přenos mezi zařízeními, pokud je zapnuté v nastavení telefonu) zahrnulo soubor s uloženou hrou a nastavení,
 aby postup přežil přechod na nový telefon. To řídí nastavení vašeho zařízení a účtu Google.</p>
 
-<h2>6a. Statistiky hry — Firebase / Google Analytics</h2>
-<p><strong>Kdo a proč.</strong> Pokud souhlasíte, hra používá <strong>Firebase / Google Analytics</strong>, který poskytuje <strong>Google LLC</strong>. Google je naším zpracovatelem; účel určujeme my: vidět, jak daleko hráči dojdou, kde prohrávají, jak často a jak dlouho hru hrají a co získají a použijí, abychom hru mohli zlepšovat a vyvažovat. Údaje se nepoužívají k reklamě.</p>
+<h2>6a. Statistiky hry a hlášení pádů — Firebase / Google Analytics a Crashlytics</h2>
+<p><strong>Kdo a proč.</strong> Pokud souhlasíte, hra používá <strong>Firebase / Google Analytics</strong>, který poskytuje <strong>Google LLC</strong>. Google je naším zpracovatelem; účel určujeme my: vidět, jak daleko hráči dojdou, kde prohrávají, jak často a jak dlouho hru hrají a co získají a použijí, abychom hru mohli zlepšovat a vyvažovat. Údaje se nepoužívají k reklamě. Stejná volba platí i pro hlášení pádů (Firebase Crashlytics, také poskytuje Google, náš zpracovatel): abychom našli a opravili chyby, kvůli kterým hra selhává, a hra byla stabilnější. Hlášení pádů se nepoužívají k reklamě.</p>
 <p><strong>Právní základ: váš souhlas</strong> (čl. 6 odst. 1 písm. a) GDPR a pravidla pro ukládání a čtení informací v zařízení). Statistiky jsou <strong>ve výchozím stavu vypnuté</strong>: dokud neodpovíte, hra nic nesbírá a nic do Google Analytics neposílá. Při prvním spuštění hra ukáže okno se dvěma stejnými tlačítky, „Souhlasím“ a „Ne, děkuji“; zavření okna bez volby se počítá jako Ne. Hra funguje stejně s oběma odpověďmi.</p>
-<p><strong>Odvolání souhlasu.</strong> Statistiky můžete kdykoli vypnout nebo zapnout v Nastavení hry (<em>Statistiky hry</em>). Vypnutí zastaví sběr a vynuluje analytická data uložená v telefonu, takže další souhlas začne s novým identifikátorem. Údaje odeslané před odvoláním zůstávají u Googlu, dokud nevyprší (viz „Uchovávání“ níže); odvolání nemá vliv na zákonnost dřívějšího zpracování. Pokud změníme účel nebo znění okna se souhlasem, hra se zeptá znovu. Vývojářské a testovací verze hry statistiky nikdy nesbírají.</p>
+<p><strong>Odvolání souhlasu.</strong> Statistiky můžete kdykoli vypnout nebo zapnout v Nastavení hry (<em>Statistiky hry</em>). Vypnutí zastaví sběr a vynuluje analytická data uložená v telefonu, takže další souhlas začne s novým identifikátorem. Vypnutí statistik vypne i hlášení pádů a smaže hlášení pádů, která byla uložena v telefonu a ještě neodešla. Údaje odeslané před odvoláním zůstávají u Googlu, dokud nevyprší (viz „Uchovávání“ níže); odvolání nemá vliv na zákonnost dřívějšího zpracování. Pokud změníme účel nebo znění okna se souhlasem, hra se zeptá znovu. Vývojářské a testovací verze hry statistiky nikdy nesbírají.</p>
 <p><strong>Co se sbírá</strong> (jen po souhlasu):</p>
 <ul>
   <li><strong>Technické údaje ze Firebase SDK:</strong> instanční ID aplikace (náhodný identifikátor této instalace hry v telefonu; není to jméno ani reklamní ID), automatické události <code>first_open</code>, <code>session_start</code> a <code>user_engagement</code>, verze hry, model zařízení, verze Androidu a přibližná země a jazyk. Hra nenastavuje žádné ID uživatele, jméno ani e-mail.</li>
-  <li><strong>Herní události:</strong> kroky tutoriálu; herní seance (jak dlouho, kolik jich je, dny od předchozí, kolik soubojů, poslední obrazovka); souboje (mód, úroveň, výsledek, kola, délka, velikost a úroveň týmu, ztracené jelly); změny ve stáji (jelly získaná, přeskočená nebo propuštěná, s druhem, hvězdičkami, informací o vzácné barvě a velikostí stáje) a zvýšení úrovně; získané a utracené lahvičky a džus (zdroj nebo použití, množství, velikost, zásoba po změně a při použití na jelly její druh a hrubé pásmo zdraví); akce v zahrádce; vyzvednuté odměny z úkolů a Jellearch; otevření obchodu; a souhrn každého uzavřeného měsíce Jellearch.</li>
+  <li><strong>Herní události:</strong> kroky tutoriálu; herní seance (jak dlouho, kolik jich je, dny od předchozí, kolik soubojů, poslední obrazovka); souboje (mód, úroveň, výsledek, kola, délka, velikost a úroveň týmu, ztracené jelly); změny ve stáji (jelly získaná, přeskočená nebo propuštěná, s druhem, hvězdičkami, informací o vzácné barvě a velikostí stáje) a zvýšení úrovně; získané a utracené lahvičky a džus (zdroj nebo použití, množství, velikost, zásoba po změně a při použití na jelly její druh a hrubé pásmo zdraví); akce v zahrádce; vyzvednuté odměny z úkolů a Jellearch; otevření obchodu; každý nákup v obchodě (produkt, jeho cena a měna, jak je hlásí Google Play, a číslo objednávky Google Play); a souhrn každého uzavřeného měsíce Jellearch.</li>
   <li><strong>Vlastnosti vaší hry (uživatelské vlastnosti):</strong> úroveň hráče, velikost stáje, nejlepší úroveň žebříčku, zda je tutoriál hotový, dny od první statistické seance, aktivní dny hraní za posledních 7 a 30 dní, seance za posledních 7 dní, dny od předchozí seance, zásoby lahviček a džusu, dosažené karty Jellearch a číslo buildu hry.</li>
 </ul>
+<p><strong>Hlášení pádů (jen po souhlasu):</strong> když hra spadne, nebo nastane programová chyba, která hru nezhroutí, obsahuje hlášení typ chyby a zkrácený technický popis („stack trace“), číslo buildu hry, obrazovku, na které jste byli (například „shop“ nebo „battle“), model zařízení, verzi Androidu, stav paměti, úložiště a orientace v daný okamžik a náhodný instalační identifikátor Crashlytics této instalace hry (není to jméno ani reklamní ID). Odesláním hlášení, jako každým internetovým dotazem, se Googlu prozradí vaše IP adresa. Jména, která jste dali svým jelly, e-maily a identifikátory nákupů se z textu před odesláním odstraňují. Hra do hlášení pádů nenastavuje žádné ID uživatele, jméno ani e-mail.</p>
 <p><strong>Co se neposílá:</strong> jméno, e-mail, uložená hra, poloha, kontakty ani fotografie, reklamní ID a váš <strong>počet kroků</strong> (hra hlásí jen to, kolik lahviček pochází z jakého zdroje, například „steps“, nikdy samotné kroky). Hra nepoužívá Google signals, nesdílí tato data s Googlem pro jeho další produkty a služby a nepoužívá je k personalizaci reklam. Oprávnění k reklamnímu ID Androidu (<code>AD_ID</code>) je ze hry odstraněno.</p>
-<p><strong>Uchovávání.</strong> Údaje o událostech a uživatelská data se v Google Analytics uchovávají <strong>2 měsíce</strong> a poté se mažou. Souhrnné přehledy, které nelze spojit se zařízením, mohou zůstat déle.</p>
+<p><strong>Uchovávání.</strong> Údaje o událostech a uživatelská data se v Google Analytics uchovávají <strong>2 měsíce</strong> a poté se mažou. Souhrnné přehledy, které nelze spojit se zařízením, mohou zůstat déle. Hlášení pádů se v Firebase Crashlytics uchovávají 90 dní a pak se smažou.</p>
 <p><strong>Předání mimo EU.</strong> Google může údaje zpracovávat ve Spojených státech a dalších zemích mimo Evropský hospodářský prostor. Google se opírá o záruky vyžadované právem na ochranu osobních údajů, například standardní smluvní doložky EU a případně rámec EU–USA pro ochranu osobních údajů (EU–U.S. Data Privacy Framework). Viz informace Googlu o soukromí v seznamu níže.</p>
 
 <h2>7. Co hra neobsahuje</h2>
-<p>Hra nepoužívá službu pro hlášení pádů ani reklamu a neposílá nám uloženou hru ani nastavení. Jedinou analytikou jsou volitelné statistiky z oddílu 6a. Pokud se to změní, tyto zásady nejdříve aktualizujeme.</p>
+<p>Hra nepoužívá reklamu a neposílá nám uloženou hru ani nastavení. Jedinou analytikou a hlášením pádů jsou volitelné statistiky a hlášení pádů v oddílu 6a (jedna volba). Pokud se to změní, tyto zásady nejdříve aktualizujeme.</p>
 
 <h2>8. Uchování a smazání údajů</h2>
 <p>Postup smazání krok za krokem: <a href="delete-data-cs.html">Smazání dat</a>.</p>
@@ -111,7 +113,7 @@ aby postup přežil přechod na nový telefon. To řídí nastavení vašeho za�
   <li><strong>Cloudová záloha:</strong> žádnou nedržíme a nemůžeme ji za vás smazat. Smazat ji můžete vlastními nástroji Googlu pro Google Play Games (v nastavení Google Play Games lze smazat data Play Games pro tuto hru nebo váš profil Play Games; názvy nabídek určuje Google a mohou se měnit).
       Odhlášení ve hře ji nesmaže.</li>
   <li><strong>Data o krocích:</strong> uchovávají Služby Google Play ve vašem telefonu; záznam zastavíte tlačítkem STOP COUNTING nebo odebráním oprávnění podle oddílu 3.</li>
-  <li><strong>Statistiky hry:</strong> uchovává Google Analytics 2 měsíce (oddíl 6a). Odvoláním souhlasu v Nastavení zastavíte sběr a vynulujete analytický identifikátor v telefonu. Odpověď se souhlasem a počítadla zůstávají v telefonu, dokud nesmažete data aplikace nebo ji neodinstalujete.</li>
+  <li><strong>Statistiky hry a hlášení pádů:</strong> u Googlu (Analytics 2 měsíce, Crashlytics 90 dní; oddíl 6a). Odvoláním souhlasu v Nastavení zastavíte sběr a vynulujete analytický identifikátor v telefonu. Odpověď se souhlasem a počítadla zůstávají v telefonu, dokud nesmažete data aplikace nebo ji neodinstalujete.</li>
   <li><strong>Diagnostický log:</strong> hra si v zařízení vede krátký diagnostický log (chyby, varování, verze hry a model zařízení, začátek a konec soubojů, otevřené obrazovky a výsledek nákupu), nejvýše přibližně 1 MB, starší záznamy se průběžně mažou. Diagnostický log hry zůstává uložený jen ve vašem zařízení. Odešle se pouze tehdy, když ho sami vyexportujete a pošlete vývojáři; neobsahuje e-mail, jména vašich jelly ani údaje o platbě. Smaže se smazáním dat aplikace nebo odinstalací.</li>
 </ul>
 
@@ -133,7 +135,7 @@ Ohledně kopií držených Googlem použijte nástroje Googlu (oddíl 8). Souhla
 <h2>Zásady třetích stran</h2>
 <ul>
   <li>Google Play Billing — <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></li>
-  <li>Firebase / Google Analytics — <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">firebase.google.com/support/privacy</a></li>
+  <li>Firebase / Google Analytics / Crashlytics — <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">firebase.google.com/support/privacy</a></li>
   <li>Google (Play Games Services, Služby Google Play, Google Play) — <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></li>
 </ul>
 </body>

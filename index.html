@@ -18,7 +18,7 @@
 <body>
 <p class="muted">English · <a href="cs.html">Česky</a></p>
 <h1>Privacy Policy — Juicelings: Fruit Battles</h1>
-<p class="muted">Effective date: 1 December 2026</p>
+<p class="muted">Effective date: 8 December 2026</p>
 
 <p>This Privacy Policy explains how the Android game <strong>Juicelings: Fruit Battles</strong> (package
 <code>com.juicelings.game</code>; "the Game", "we", "us"), published by <strong>Jan Křížek</strong>, handles
@@ -27,7 +27,7 @@ information when you play.</p>
 <h2>1. In short</h2>
 <ul>
   <li>The Game has <strong>no account</strong> of its own and no server of ours. Your progress and settings are not sent to us.</li>
-  <li>The Game shows <strong>no ads</strong> and uses <strong>no advertising ID</strong>. It offers <strong>in-app purchases</strong> in the in-game shop through Google Play Billing. We use no crash-reporting software.</li>
+  <li>The Game shows <strong>no ads</strong> and uses <strong>no advertising ID</strong>. It offers <strong>in-app purchases</strong> in the in-game shop through Google Play Billing. Crash reports (Firebase Crashlytics, provided by Google) are sent only if you agree to the same statistics choice (section 6a).</li>
   <li><strong>Game statistics</strong> (Firebase / Google Analytics, provided by Google) are collected <strong>only if you agree</strong>. They are <strong>off by default</strong>; the Game asks you once at the first start, and you can change your choice at any time in Settings (section 6a).</li>
   <li>Your progress is stored on your phone. If you sign in to Google Play Games, a copy is also stored as a Google Play Games saved game, which is held by Google.</li>
   <li>If you choose to count steps, the Game reads your phone's step count (only that) to water seeds and earn healing potions.</li>
@@ -41,6 +41,7 @@ information when you play.</p>
       and is not sent to us. It contains no name, email or contact details of yours; the only names in it are the ones you give your jellies (free text you type yourself), plus random identifiers of the game and of this installation (not linked to your identity) and a record of your purchases (section 4a). If you sign in to Google Play Games, this file is also copied to Google (section 4).</li>
   <li><strong>Step count</strong> (only if you turn it on). See section 3.</li>
   <li><strong>Cloud save</strong> (only if you sign in to Google Play Games). See section 4.</li>
+  <li><strong>Crash reports (only if you agree).</strong> See section 6a.</li>
   <li><strong>Game statistics</strong> (only if you agree). See section 6a. Your answer (yes or no), its date and a few counters used for these statistics (such as the number of play sessions and the play days of the last 30 days, without times of day) are kept on your phone in <code>PlayerPrefs</code>, not in the save.</li>
   <li><strong>Battle timing file.</strong> After each fight the Game appends one line to a file on your phone
       (<code>fight_timings.csv</code>): date, kind of fight, outcome, number of rounds and how many seconds the
@@ -81,7 +82,7 @@ It does <strong>not</strong> delete the copy already stored by Google (see secti
 <h2>4a. Purchases and no ads</h2>
 <p>The Game shows <strong>no advertising</strong> and does not use the Android advertising ID, so no advertising partner receives any information from the Game.</p>
 <p>In-app purchases in the in-game shop are processed by <strong>Google Play Billing</strong>. Google handles your payment; we receive only a purchase confirmation and never your payment details. </p>
-<p>For each purchase the Game keeps a record in your game save: the Google Play order ID, the product, the time of the purchase and whether it has been credited. The record lets us restore what you bought on a new phone and prevents the same purchase from being credited twice. Because it is part of the save, it is also in the cloud copy held by Google if you sign in to Google Play Games (section 4). The record contains no payment details and no name or email.</p>
+<p>For each purchase the Game keeps a record in your game save: the Google Play order ID, the product, the time of the purchase and whether it has been credited. The record lets us restore what you bought on a new phone and prevents the same purchase from being credited twice. Because it is part of the save, it is also in the cloud copy held by Google if you sign in to Google Play Games (section 4). The record contains no payment details and no name or email. If you agreed to statistics (section 6a), the product, price, currency and order number of a purchase are also sent to Google Analytics as a statistics event.</p>
 
 <h2>5. App updates</h2>
 <p>If the Game was installed from Google Play, it asks Google Play whether a newer version exists (Play In-App Update, flexible update) and
@@ -91,22 +92,23 @@ may offer to download it. This communication is between the Game and Google Play
 <p>The Game allows Android's automatic backup (Google Drive backup and device-to-device transfer, if enabled in your phone settings) to include the save file and settings, so progress can survive a new phone.
 This is controlled by your device and Google account settings.</p>
 
-<h2>6a. Game statistics — Firebase / Google Analytics</h2>
-<p><strong>Who and why.</strong> If you agree, the Game uses <strong>Firebase / Google Analytics</strong>, provided by <strong>Google LLC</strong>. Google acts as our processor; we decide the purpose: to see how far players get, where they lose, how often and for how long the Game is played, and what they earn and use, so that we can improve and balance the Game. The data is not used for advertising.</p>
+<h2>6a. Game statistics and crash reports — Firebase / Google Analytics and Crashlytics</h2>
+<p><strong>Who and why.</strong> If you agree, the Game uses <strong>Firebase / Google Analytics</strong>, provided by <strong>Google LLC</strong>. Google acts as our processor; we decide the purpose: to see how far players get, where they lose, how often and for how long the Game is played, and what they earn and use, so that we can improve and balance the Game. The data is not used for advertising. The same choice also covers crash reports (Firebase Crashlytics, also provided by Google, our processor): to find and fix errors that make the Game fail, so that it becomes more stable. Crash reports are not used for advertising.</p>
 <p><strong>Legal basis: your consent</strong> (Article 6(1)(a) GDPR and the rules on storing and reading information on your device). Statistics are <strong>off by default</strong>: until you answer, the Game does not collect or send anything to Google Analytics. At the first start the Game shows a window with two equal buttons, "I agree" and "No, thanks"; closing it without choosing counts as No. The Game works the same with either answer.</p>
-<p><strong>Withdrawing consent.</strong> You can switch the statistics off or on at any time in the Game's Settings (<em>Game statistics</em>). Switching them off stops collection and resets the analytics data kept on your phone, so a later consent starts with a new identifier. Data already sent before you withdrew stays with Google until it expires (see "Retention" below); withdrawal does not affect the lawfulness of earlier processing. If we change the purpose or wording of the consent window, the Game asks you again. Development and test versions of the Game never collect statistics.</p>
+<p><strong>Withdrawing consent.</strong> You can switch the statistics off or on at any time in the Game's Settings (<em>Game statistics</em>). Switching them off stops collection and resets the analytics data kept on your phone, so a later consent starts with a new identifier. Switching the statistics off also switches crash reporting off and deletes crash reports that were stored on your phone but not yet sent. Data already sent before you withdrew stays with Google until it expires (see "Retention" below); withdrawal does not affect the lawfulness of earlier processing. If we change the purpose or wording of the consent window, the Game asks you again. Development and test versions of the Game never collect statistics.</p>
 <p><strong>What is collected</strong> (only after consent):</p>
 <ul>
   <li><strong>Technical data from the Firebase SDK:</strong> an app instance ID (a random identifier of this installation of the Game on your phone; it is not your name and not an advertising ID), the automatic events <code>first_open</code>, <code>session_start</code> and <code>user_engagement</code>, the version of the Game, the model of your device, the Android version, and your approximate country and language. The Game sets no user ID, name or e-mail.</li>
-  <li><strong>Game events:</strong> tutorial steps; play sessions (how long, how many, days since the previous one, how many fights, the last screen you were on); fights (mode, level, result, rounds, duration, team size and level, jellies lost); changes in your stable (a jelly captured, skipped or released, with its species, star rating, whether it has the rare colour, and stable size) and level-ups; potions and juice gained and spent (source or use, amount, size, stock afterwards, and for use on a jelly its species and a rough health band); garden actions; rewards claimed from quests and Jellearch; opening the shop; and a summary of each finished Jellearch month.</li>
+  <li><strong>Game events:</strong> tutorial steps; play sessions (how long, how many, days since the previous one, how many fights, the last screen you were on); fights (mode, level, result, rounds, duration, team size and level, jellies lost); changes in your stable (a jelly captured, skipped or released, with its species, star rating, whether it has the rare colour, and stable size) and level-ups; potions and juice gained and spent (source or use, amount, size, stock afterwards, and for use on a jelly its species and a rough health band); garden actions; rewards claimed from quests and Jellearch; opening the shop; each purchase in the shop (the product, its price and currency as reported by Google Play, and the Google Play order number); and a summary of each finished Jellearch month.</li>
   <li><strong>Properties of your game (user properties):</strong> player level, stable size, best ladder level, whether the tutorial is finished, days since the first statistics session, active play days in the last 7 and 30 days, sessions in the last 7 days, days since the previous session, stock of potions and juice, Jellearch cards reached, and the build number of the Game.</li>
 </ul>
+<p><strong>Crash reports (only after consent):</strong> when the Game crashes, or a program error occurs that does not crash it, the report contains the error type and a shortened technical description (the "stack trace"), the build number of the Game, the screen you were on (for example "shop" or "battle"), the model of your device, the Android version, the state of memory, storage and orientation at that moment, and a random Crashlytics installation identifier of this installation of the Game (not your name and not an advertising ID). Like any internet request, sending the report reveals your IP address to Google. Names you gave your jellies, e-mail addresses and purchase identifiers are removed from the text before it is sent. The Game sets no user ID, name or e-mail in crash reports.</p>
 <p><strong>What is not sent:</strong> your name, e-mail, the save file, your location, contacts or photos, the advertising ID, and your <strong>step count</strong> (the Game reports only how many potions came from which source, for example "steps", never the steps themselves). The Game does not use Google signals, does not share this data with Google for its other products and services, and does not use it for ad personalization. The Android advertising ID permission (<code>AD_ID</code>) is removed from the Game.</p>
-<p><strong>Retention.</strong> Event data and user data are kept in Google Analytics for <strong>2 months</strong> and then deleted. Aggregated reports that cannot be linked to a device may be kept longer.</p>
+<p><strong>Retention.</strong> Event data and user data are kept in Google Analytics for <strong>2 months</strong> and then deleted. Aggregated reports that cannot be linked to a device may be kept longer. Crash reports are kept in Firebase Crashlytics for 90 days and then deleted.</p>
 <p><strong>Transfers outside the EU.</strong> Google may process the data in the United States and other countries outside the European Economic Area. Google relies on safeguards required by data protection law, such as the EU Standard Contractual Clauses and, where applicable, the EU–U.S. Data Privacy Framework. See Google's privacy information in the list below.</p>
 
 <h2>7. What the Game does not contain</h2>
-<p>The Game does not use a crash-reporting service or advertising, and does not send your save or settings to us. Its only analytics is the optional statistics in section 6a. If this changes, we will update this policy first.</p>
+<p>The Game does not use advertising and does not send your save or settings to us. Its only analytics and crash reporting are the optional statistics and crash reports in section 6a (one choice). If this changes, we will update this policy first.</p>
 
 <h2>8. Retention and deletion</h2>
 <p>Step-by-step deletion: <a href="delete-data.html">Delete your data</a>.</p>
@@ -116,7 +118,7 @@ This is controlled by your device and Google account settings.</p>
   <li><strong>Cloud save:</strong> we hold none and cannot delete it for you. You can delete it with Google's own controls for Google Play Games (in the Google Play Games settings you can delete your Play Games data for this game or your Play Games profile; the exact menu names are Google's and may change).
       Signing out in the Game does not delete it.</li>
   <li><strong>Step data:</strong> kept by your phone's Google Play services; stop recording with STOP COUNTING, or revoke the permission as described in section 3.</li>
-  <li><strong>Game statistics:</strong> kept by Google Analytics for 2 months (section 6a). Withdraw consent in Settings to stop collection and reset the analytics identifier on your phone. The consent answer and the counters stay on your phone until you clear the app's data or uninstall.</li>
+  <li><strong>Game statistics and crash reports:</strong> kept by Google (Analytics for 2 months, Crashlytics for 90 days; section 6a). Withdraw consent in Settings to stop collection and reset the analytics identifier on your phone. The consent answer and the counters stay on your phone until you clear the app's data or uninstall.</li>
   <li><strong>Diagnostic log:</strong> the Game keeps a short diagnostic log on your device (errors, warnings, game version and device model, start and end of fights, screens opened and the result of a purchase), at most about 1 MB, with older entries removed as it goes. The game's diagnostic log is stored only on your device. It is sent only if you choose to export it and share it with the developer; it contains no e-mail address, no names you gave your jellies and no payment details. It is deleted when you clear the app's data or uninstall.</li>
 </ul>
 
@@ -137,7 +139,7 @@ of your personal data, and to withdraw consent. The Game does not send your save
 <h2>Third-party policies</h2>
 <ul>
   <li>Google Play Billing — <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></li>
-  <li>Firebase / Google Analytics — <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">firebase.google.com/support/privacy</a></li>
+  <li>Firebase / Google Analytics / Crashlytics — <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">firebase.google.com/support/privacy</a></li>
   <li>Google (Play Games Services, Google Play services, Google Play) — <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></li>
 </ul>
 </body>
