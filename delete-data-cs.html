@@ -22,7 +22,7 @@
 <h1>Smazání dat — Juicelings: Fruit Battles</h1>
 <p>Tato stránka popisuje, jak smazat data androidové hry <strong>Juicelings: Fruit Battles</strong>
 (balíček <code>com.juicelings.game</code>), jejímž vydavatelem je <strong>Jan Křížek</strong>. Hra nemá vlastní účty;
-přihlášení přes Google Play Games je volitelné a slouží jen ke cloudové záloze.</p>
+přihlášení přes Google Play Games je volitelné a slouží ke cloudové záloze a žebříčkům. Živé duely používají anonymní identifikátor Firebase.</p>
 
 <h2>1. Smažte data sami (nejrychlejší)</h2>
 <ol>
@@ -32,7 +32,9 @@ přihlášení přes Google Play Games je volitelné a slouží jen ke cloudové
       a nahradí uloženou hru v telefonu i v cloudové záloze novou hrou.</li>
   <li><strong>Cloudová záloha (Google Play Games):</strong> na našich serverech ji nedržíme. Smažete ji nástroji Googlu:
       v nastavení Google Play Games lze smazat data Play Games této hry nebo celý profil Play Games
-      (názvy nabídek určuje Google a mohou se měnit). Odhlášení ve hře zálohu nesmaže.</li>
+      (názvy nabídek určuje Google a mohou se měnit). Odhlášení ve hře zálohu nesmaže. Totéž platí pro kopii „Předchozí záloha“.</li>
+  <li><strong>Skóre v žebříčcích (Google Play Games):</strong> ani ta nedržíme. Smažete je v nastavení Google Play Games (data této hry nebo profil Play Games); tam lze také skrýt profil. Odhlášení ve hře jen zastaví odesílání nových skóre.</li>
+  <li><strong>Živé duely (Firebase):</strong> data zápasu se po jeho skončení mažou, nejpozději je po 24 hodinách může smazat kdokoli přihlášený. Anonymní identifikátor duelů smažeme na žádost (oddíl 2); nový vznikne po vymazání dat hry nebo přeinstalaci.</li>
   <li><strong>Statistiky hry (Firebase / Google Analytics):</strong> ve hře Nastavení → vypnout <em>Statistiky hry</em>.
       Sběr se zastaví a analytický identifikátor v telefonu se vynuluje.</li>
   <li><strong>Počítání kroků:</strong> v zahradě použijte STOP COUNTING, nebo odeberte oprávnění k fyzické aktivitě v nastavení Androidu.</li>
@@ -51,6 +53,8 @@ které dokážeme dohledat. Heslo ani platební údaje nepotřebujeme a nikdy o 
   <tr><td>Statistiky hry</td><td>Google Analytics (jen s vaším souhlasem)</td><td>Mažou se automaticky po <strong>2 měsících</strong>, na žádost dříve. Souhrnné přehledy, které nelze spojit se zařízením, mohou zůstat.</td></tr>
   <tr><td>Diagnostický log</td><td>Jen váš telefon</td><td>Smaže se s Vymazat data / odinstalací. Kopii, kterou nám sami pošlete e-mailem, smažeme na žádost, nejpozději po 6 měsících.</td></tr>
   <tr><td>Nákupy a platby</td><td>Google Play</td><td>Uchovává Google podle svých pravidel (historie objednávek, daňové a účetní povinnosti). Platební údaje nikdy nedostáváme.</td></tr>
+  <tr><td>Skóre v žebříčcích</td><td>Google Play Games</td><td>Smažete v nastavení Google Play Games (data této hry nebo profil Play Games). My je za vás smazat nemůžeme.</td></tr>
+  <tr><td>Data živých duelů a anonymní identifikátor</td><td>Firebase (Google, region EU)</td><td>Data zápasu se mažou po zápasu nebo po 24 hodinách; anonymní identifikátor na žádost. Neukládá se jméno ani e-mail.</td></tr>
 </table>
 
 <p class="muted">Podrobnosti: <a href="cs.html">Zásady ochrany osobních údajů</a>, oddíl 8. Kontakt: <a href="mailto:jan.krizek@kupiqa.cz">jan.krizek@kupiqa.cz</a></p>
