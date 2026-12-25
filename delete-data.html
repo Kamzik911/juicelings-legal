@@ -27,7 +27,7 @@ signing in with Google Play Games is optional and used for the cloud save and th
 <h2>1. Delete it yourself (fastest)</h2>
 <ol>
   <li><strong>Game data on the phone:</strong> Android Settings → Apps → Juicelings → Storage → Clear data, or uninstall the game.
-      This deletes the save, settings, the statistics answer and the diagnostic log stored on the phone.</li>
+      This deletes the save, settings (from version 1.0.13 they include the fingerprint of the Play Games account the game belongs to), the statistics answer and the diagnostic log stored on the phone.</li>
   <li><strong>Start over in the game:</strong> Settings → <em>Restart progress</em> deletes the current game, including items bought in the shop,
       and replaces the save on the phone and in the cloud save with a new game. It does not delete the &ldquo;Previous backup&rdquo; copy, leaderboard scores or statistics.</li>
   <li><strong>Cloud save (Google Play Games):</strong> we do not hold it on our servers. Delete it with Google's own tools:
@@ -36,14 +36,19 @@ signing in with Google Play Games is optional and used for the cloud save and th
   <li><strong>Leaderboard scores (Google Play Games):</strong> we do not hold them either. Delete them in the Google Play Games settings (this game's data or your Play Games profile); there you can also hide your profile. Signing out in the game only stops sending new scores.</li>
   <li><strong>Live duels (Firebase):</strong> when a match ends, the device of the player who created it deletes the match data. If a match does not end properly (for example the app crashes or the connection drops), its data may stay in the database; it is not removed automatically. We delete such leftovers by hand, usually once a month. A new anonymous identifier is created after you clear the game's data; after reinstalling, the old one may be restored from Android's backup if you have it turned on.</li>
   <li><strong>Game statistics (Firebase / Google Analytics):</strong> in the game, Settings → turn off <em>Game statistics</em>.
-      Collection stops and the analytics identifier on the phone is reset.</li>
+      Collection stops and the analytics identifier on the phone is reset (the game still remembers the earlier ID, only for a deletion request; section 2).</li>
   <li><strong>Step counting:</strong> in the garden use STOP COUNTING, or remove the physical activity permission in Android Settings.</li>
 </ol>
 
 <h2>2. Ask us to delete your data</h2>
 <p>Send an e-mail to <a href="mailto:jan.krizek@kupiqa.cz?subject=Juicelings%20data%20deletion">jan.krizek@kupiqa.cz</a>
-with the subject <em>Juicelings data deletion</em>. Include the <strong>build line</strong> from the game's Settings. To have duel data deleted, also tell us the <strong>match code</strong> and roughly when you played.</p>
-<p>We reply within 30 days and delete what we can identify as yours from the details you send. The game does not show your identifier yet, so we usually cannot find your anonymous identifier or statistics; statistics are deleted automatically after 2 months and crash reports after 90 days. We do not need and will not ask for any password or payment detail.</p>
+with the subject <em>Juicelings data deletion</em> and include:</p>
+<ul>
+  <li><strong>Version 1.0.13 and newer:</strong> in the game's Settings, on the <em>Player ID</em> row, tap <em>Copy</em> and paste the text into the e-mail. The button is there only if the game finds an ID on the phone; otherwise follow the steps for older versions. Copy the ID before you uninstall the game or clear its data – afterwards it may no longer be readable from the phone.</li>
+  <li><strong>Version 1.0.12 and older</strong> does not show an ID. To have duel data deleted, tell us the match code and roughly when you played, and include the version line from Settings.</li>
+</ul>
+<p>So that you can ask for deletion, the game remembers the IDs the services gave it only on your phone (at most 10 of each kind) and does not send this list anywhere itself. They stay there after you turn statistics off and after Restart progress; Clear data removes them. Because they are kept in the game's settings, they may also be in Android's backup and be restored from it after reinstalling.</p>
+<p>We reply within 30 days and delete what we can identify as yours from the details you send. Without the Player ID we usually cannot find your anonymous identifier or statistics; statistics are deleted automatically after 2 months and crash reports after 90 days. We do not need and will not ask for any password or payment detail.</p>
 
 <h2>3. What is deleted and what is kept</h2>
 <table>
@@ -53,7 +58,7 @@ with the subject <em>Juicelings data deletion</em>. Include the <strong>build li
   <tr><td>Diagnostic log</td><td>Your phone only</td><td>Deleted with Clear data / uninstall. A copy you chose to send us by e-mail is deleted on request and at the latest after 6 months.</td></tr>
   <tr><td>Purchases and payments</td><td>Google Play</td><td>Kept by Google under its own rules (order history, tax and accounting duties). We never receive your payment details.</td></tr>
   <tr><td>Leaderboard scores</td><td>Google Play Games</td><td>Deleted in the Google Play Games settings (this game's data or your Play Games profile). We cannot delete them for you.</td></tr>
-  <tr><td>Live duel data and anonymous identifier</td><td>Firebase (Google, EU region)</td><td>The match creator's device deletes match data when the match ends; we delete leftovers of interrupted matches by hand, usually once a month. The anonymous identifier is deleted on request if we can tell which one is yours (section 2). No name or e-mail is stored.</td></tr>
+  <tr><td>Live duel data and anonymous identifier</td><td>Firebase (Google, EU region)</td><td>The match creator's device deletes match data when the match ends; we delete leftovers of interrupted matches by hand, usually once a month. The anonymous identifier is deleted on request if we can tell which one is yours (section 2). No name or e-mail is stored. From version 1.0.13 the match data also contains a shortened fingerprint of the Play Games account ID; it is deleted with it.</td></tr>
 </table>
 
 <p class="muted">More details: <a href="index.html">Privacy policy</a>, section 8. Contact: <a href="mailto:jan.krizek@kupiqa.cz">jan.krizek@kupiqa.cz</a></p>

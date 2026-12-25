@@ -27,7 +27,7 @@ přihlášení přes Google Play Games je volitelné a slouží ke cloudové zá
 <h2>1. Smažte data sami (nejrychlejší)</h2>
 <ol>
   <li><strong>Data hry v telefonu:</strong> Nastavení Androidu → Aplikace → Juicelings → Úložiště → Vymazat data, nebo hru odinstalujte.
-      Smaže se uložená hra, nastavení, odpověď ke statistikám i diagnostický log v telefonu.</li>
+      Smaže se uložená hra, nastavení (od verze 1.0.13 v nich je i otisk účtu Play Games, ke kterému hra patří), odpověď ke statistikám i diagnostický log v telefonu.</li>
   <li><strong>Začít ve hře znovu:</strong> Nastavení → <em>Začít od začátku</em> smaže současnou hru včetně věcí koupených v obchodě
       a nahradí uloženou hru v telefonu i v cloudové záloze novou hrou. Kopii „Předchozí záloha“, skóre v žebříčcích ani statistiky tím nesmažete.</li>
   <li><strong>Cloudová záloha (Google Play Games):</strong> na našich serverech ji nedržíme. Smažete ji nástroji Googlu:
@@ -36,14 +36,19 @@ přihlášení přes Google Play Games je volitelné a slouží ke cloudové zá
   <li><strong>Skóre v žebříčcích (Google Play Games):</strong> ani ta nedržíme. Smažete je v nastavení Google Play Games (data této hry nebo profil Play Games); tam lze také skrýt profil. Odhlášení ve hře jen zastaví odesílání nových skóre.</li>
   <li><strong>Živé duely (Firebase):</strong> data zápasu smaže po jeho skončení zařízení hráče, který zápas založil. Když zápas neskončí řádně (například spadne aplikace nebo vypadne připojení), může v databázi zůstat; sám se nesmaže. Takové zbytky mažeme ručně, zpravidla jednou za měsíc. Po vymazání dat hry vznikne nový anonymní identifikátor; po přeinstalaci se může ze zálohy Androidu (pokud ji máte zapnutou) obnovit původní.</li>
   <li><strong>Statistiky hry (Firebase / Google Analytics):</strong> ve hře Nastavení → vypnout <em>Statistiky hry</em>.
-      Sběr se zastaví a analytický identifikátor v telefonu se vynuluje.</li>
+      Sběr se zastaví a analytický identifikátor v telefonu se vynuluje (dřívější ID si hra dál pamatuje jen pro žádost o smazání, oddíl 2).</li>
   <li><strong>Počítání kroků:</strong> v zahradě použijte STOP COUNTING, nebo odeberte oprávnění k fyzické aktivitě v nastavení Androidu.</li>
 </ol>
 
 <h2>2. Požádejte nás o smazání</h2>
 <p>Pošlete e-mail na <a href="mailto:jan.krizek@kupiqa.cz?subject=Juicelings%20smaz%C3%A1n%C3%AD%20dat">jan.krizek@kupiqa.cz</a>
-s předmětem <em>Juicelings smazání dat</em>. Přiložte <strong>řádek s verzí (build)</strong> z Nastavení hry. Pokud chcete smazat data duelu, napište i <strong>kód zápasu</strong> a přibližné datum a čas, kdy jste hráli.</p>
-<p>Odpovíme do 30 dnů a smažeme, co podle zaslaných údajů dokážeme určit jako vaše. Hra zatím nezobrazuje váš identifikátor, proto anonymní identifikátor a statistiky zpravidla dohledat nedokážeme; statistiky se samy smažou po 2 měsících a hlášení pádů po 90 dnech. Heslo ani platební údaje nepotřebujeme a nikdy o ně nežádáme.</p>
+s předmětem <em>Juicelings smazání dat</em> a přiložte:</p>
+<ul>
+  <li><strong>Od verze 1.0.13:</strong> v Nastavení hry u řádku <em>ID hráče</em> ťukněte na <em>Kopírovat</em> a text vložte do e-mailu. Tlačítko je jen tehdy, když hra v telefonu nějaké ID najde; jinak postupujte jako u starší verze. ID zkopírujte dřív, než hru odinstalujete nebo vymažete její data – potom už z telefonu nemusí jít zjistit.</li>
+  <li><strong>Ve verzi 1.0.12 a starší</strong> se ID nezobrazuje. Pokud chcete smazat data duelu, napište kód zápasu a přibližné datum a čas, kdy jste hráli; přiložte i řádek s verzí z Nastavení.</li>
+</ul>
+<p>Aby šlo o smazání požádat, hra si ID, která od služeb dostala, pamatuje jen v telefonu (nejvýš 10 od každého druhu) a sama je odtud nikam neposílá. Zůstávají tam i po vypnutí statistik a po „Začít od začátku“; zmizí s Vymazat data. Protože jsou uložená v nastavení hry, mohou být i v záloze Androidu a po přeinstalaci se z ní obnovit.</p>
+<p>Odpovíme do 30 dnů a smažeme, co podle zaslaných údajů dokážeme určit jako vaše. Bez ID hráče anonymní identifikátor a statistiky zpravidla dohledat nedokážeme; statistiky se samy smažou po 2 měsících a hlášení pádů po 90 dnech. Heslo ani platební údaje nepotřebujeme a nikdy o ně nežádáme.</p>
 
 <h2>3. Co se smaže a co zůstane</h2>
 <table>
@@ -53,7 +58,7 @@ s předmětem <em>Juicelings smazání dat</em>. Přiložte <strong>řádek s ve
   <tr><td>Diagnostický log</td><td>Jen váš telefon</td><td>Smaže se s Vymazat data / odinstalací. Kopii, kterou nám sami pošlete e-mailem, smažeme na žádost, nejpozději po 6 měsících.</td></tr>
   <tr><td>Nákupy a platby</td><td>Google Play</td><td>Uchovává Google podle svých pravidel (historie objednávek, daňové a účetní povinnosti). Platební údaje nikdy nedostáváme.</td></tr>
   <tr><td>Skóre v žebříčcích</td><td>Google Play Games</td><td>Smažete v nastavení Google Play Games (data této hry nebo profil Play Games). My je za vás smazat nemůžeme.</td></tr>
-  <tr><td>Data živých duelů a anonymní identifikátor</td><td>Firebase (Google, region EU)</td><td>Data zápasu maže po jeho skončení zařízení zakladatele; zbytky z přerušených zápasů mažeme ručně, zpravidla jednou za měsíc. Anonymní identifikátor na žádost, pokud ho dokážeme určit (oddíl 2). Neukládá se jméno ani e-mail.</td></tr>
+  <tr><td>Data živých duelů a anonymní identifikátor</td><td>Firebase (Google, region EU)</td><td>Data zápasu maže po jeho skončení zařízení zakladatele; zbytky z přerušených zápasů mažeme ručně, zpravidla jednou za měsíc. Anonymní identifikátor na žádost, pokud ho dokážeme určit (oddíl 2). Neukládá se jméno ani e-mail. Od verze 1.0.13 data zápasu obsahují i zkrácený otisk ID účtu Play Games; maže se spolu s nimi.</td></tr>
 </table>
 
 <p class="muted">Podrobnosti: <a href="cs.html">Zásady ochrany osobních údajů</a>, oddíl 8. Kontakt: <a href="mailto:jan.krizek@kupiqa.cz">jan.krizek@kupiqa.cz</a></p>
